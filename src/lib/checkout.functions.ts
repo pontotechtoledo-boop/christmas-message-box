@@ -32,6 +32,7 @@ export const createCheckout = createServerFn({ method: "POST" })
       const session = await stripe.checkout.sessions.create({
         mode: "payment",
         ui_mode: "embedded_page",
+        locale: "pt-BR",
         return_url: data.returnUrl,
         customer,
         line_items: [{ quantity: 1, price_data: { currency: "brl", unit_amount: Math.round(totals.total * 100), product_data: { name: "Pedido Lírio Doce", description } } }],

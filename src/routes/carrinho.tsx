@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, ShieldCheck } from "lucide-react";
 import { StoreFooter, StoreHeader } from "@/components/store-layout";
 import { CartItem, clearCart, getCartSubtotal, readCart, removeFromCart, updateCartQuantity } from "@/lib/cart";
+import { CartCheckout } from "@/components/cart-checkout";
 import { getCatalog } from "@/lib/catalog.functions";
 import produtoImage from "@/assets/produto.jpg";
 import { getRelatedProducts, storeName } from "@/data/products";
@@ -68,8 +69,8 @@ function CartPage() {
           <h2 className="text-xl font-black">Resumo do pedido</h2>
           <div className="mt-6 flex justify-between text-sm text-[#827985]"><span>Itens ({items.reduce((n, item) => n + item.quantity, 0)})</span><span>{money(subtotal)}</span></div>
           <div className="mt-4 flex justify-between border-t border-[#eee7e2] pt-4 text-lg font-black"><span>Subtotal</span><span>{money(subtotal)}</span></div>
-          <button disabled className="mt-6 flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-full bg-[#e8e4e6] px-5 py-4 text-xs font-black uppercase tracking-wider text-[#8f858d]">Pagamento Stripe em breve</button>
-          <div className="mt-5 flex gap-3 rounded-xl bg-[#fff0b5] p-4 text-xs leading-5 text-[#6c4d25]"><ShieldCheck size={18} className="mt-0.5 shrink-0"/><p>Após a integração do checkout Stripe, você informará seu e-mail durante o pagamento. A confirmação e o acesso aos produtos digitais serão enviados para esse endereço. Não há frete nem código de rastreio.</p></div>
+          <CartCheckout items={items}/>
+          <div className="mt-5 flex gap-3 rounded-xl bg-[#fff0b5] p-4 text-xs leading-5 text-[#6c4d25]"><ShieldCheck size={18} className="mt-0.5 shrink-0"/><p>Pagamento seguro. Depois de aprovado, os arquivos ficam liberados em Minha Conta com o mesmo e-mail da compra. Não há frete nem código de rastreio.</p></div>
           <a href="/produtos" className="mt-5 block text-center text-xs font-bold text-[#b51d64] hover:underline">Continuar comprando</a>
         </aside>
       </div>}

@@ -8,7 +8,7 @@ import { clearCart } from "@/lib/cart";
 import { storeName } from "@/data/products";
 
 export const Route = createFileRoute("/checkout/retorno")({
-  validateSearch: (s: Record<string, unknown>): { session_id?: string } => ({ session_id: typeof s["session_id"] === "string" ? s["session_id"] : undefined }),
+  validateSearch: (s: Record<string, unknown>): { session_id?: string | undefined } => ({ session_id: typeof s["session_id"] === "string" ? s["session_id"] : undefined }),
   head: () => ({ meta: [{ title: `Pedido recebido | ${storeName}` }, { name: "robots", content: "noindex" }] }),
   component: ReturnPage,
 });

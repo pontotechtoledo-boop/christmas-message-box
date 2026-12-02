@@ -13,3 +13,5 @@
 - Public catalog reads go through `getCatalog` (src/lib/catalog.functions.ts) with a publishable-key client; pages never use static product lists. Why: admin edits must show up in the store.
 - Admin panel (/admin) writes directly via the browser client; RLS `has_role(admin)` is the real gate. Why: no duplicated server permission logic.
 - Product covers live in bucket `product-media` (public read policy); PDFs/ZIPs in private `product-files`, served only via `getDownloadUrl` signed links for paid orders. Why: protect paid files.
+- Checkout: `createCheckout` (src/lib/checkout.functions.ts) recomputes totals from DB, creates a pending order, then a Stripe embedded session with one BRL `price_data` line; products are never synced to Stripe. Why: admin-managed catalog works without per-product Stripe setup.
+- Orders become paid only in `/api/public/payments/webhook` (signature verified, `webhook_events` dedupe, only pending→paid). Why: never trust the return page.
