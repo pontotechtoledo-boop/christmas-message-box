@@ -3,6 +3,9 @@
 - [x] Loja lendo do banco
 - [x] Login, cadastro, recuperar senha, Minha Conta com pedidos/downloads
 - [x] Painel /admin: resumo, produtos (capa + arquivo), categorias, pedidos, cupons
-- [ ] Primeiro admin — aguardando e-mail do usuário
-- [ ] Pagamento Stripe + webhook + e-mail de confirmação — aguardando aprovação do usuário
+- [x] Primeiro admin — e-mail do administrador configurado
+- [x] Pagamento Stripe em modo de teste + webhook
+- [ ] E-mail de confirmação de compra
 - [ ] Combos, presente surpresa, banners, rastreamento Meta/Google (após o pagamento)
+- [ ] Meta Ads: concluir seleção da conta, Página e pixel sem vincular o Instagram atual — aguardando confirmação do usuário no cartão de configuração
+- [ ] Campanha do produto — aguardando imagem e link; Instagram novo será vinculado depois
