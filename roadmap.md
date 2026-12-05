@@ -9,8 +9,8 @@
 - [x] Kit sem o leia-me (só os 10 PDFs)
 - [x] Capas dos produtos aparecendo na loja
 - [x] Rastreamento Meta (visitas, produto visto, carrinho, início do pagamento, compra) + aviso de cookies só onde a lei exige
-- [ ] Publicar o site com essas mudanças (necessário antes do anúncio rodar)
-- [ ] Campanha Meta "Super Pacote" criada pausada (vendas, R$ 10/dia) — aguardando aprovação do usuário para ativar
+- [x] Site publicado com rastreamento, Pix e capas
+- [x] Campanha Meta "Super Pacote" ligada (vendas, R$ 10/dia) — em revisão da Meta
 - [ ] Instagram @liriodoce_papelaria ainda não ligado à Página/conta de anúncios — anúncio aparece no Instagram com o nome da Página até ligar
 - [ ] E-mail de confirmação de compra — aguardando o e-mail/domínio que o usuário vai obter
 - [ ] Pagamento real: assumir a conta Stripe (sair do modo de teste)
