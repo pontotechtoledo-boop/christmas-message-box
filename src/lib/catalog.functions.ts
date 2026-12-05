@@ -28,7 +28,8 @@ export const getCatalog = createServerFn({ method: "GET" }).handler(async (): Pr
   if (cats.error) throw new Error(cats.error.message);
   if (prods.error) throw new Error(prods.error.message);
   const catById = new Map(cats.data.map((c) => [c.id, c]));
-  const publicBase = `${process.env["VITE_SUPABASE_URL"] || process.env["SUPABASE_URL"]}/storage/v1/object/public/product-media/`;
+  // Covers are served through /api/public/media (see that route); public buckets are blocked.
+  const publicBase = "/api/public/media/";
   const img = (v: string | null) => !v ? undefined : v.startsWith("http") ? v : publicBase + v;
   return {
     categories: cats.data.map((c) => ({ id: c.id, name: c.name, slug: c.slug, isKids: c.is_kids, isAdult: c.is_adult })),

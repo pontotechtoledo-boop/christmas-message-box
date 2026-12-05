@@ -5,7 +5,13 @@
 - [x] Painel /admin: resumo, produtos (capa + arquivo), categorias, pedidos, cupons
 - [x] Primeiro admin — e-mail do administrador configurado
 - [x] Pagamento Stripe em modo de teste + webhook
-- [ ] E-mail de confirmação de compra
-- [ ] Combos, presente surpresa, banners, rastreamento Meta/Google (após o pagamento)
-- [ ] Meta Ads: concluir seleção da conta, Página e pixel sem vincular o Instagram atual — aguardando confirmação do usuário no cartão de configuração
-- [ ] Campanha do produto — aguardando imagem e link; Instagram novo será vinculado depois
+- [x] Pix, cartão e boleto no pagamento
+- [x] Kit sem o leia-me (só os 10 PDFs)
+- [x] Capas dos produtos aparecendo na loja
+- [x] Rastreamento Meta (visitas, produto visto, carrinho, início do pagamento, compra) + aviso de cookies só onde a lei exige
+- [ ] Publicar o site com essas mudanças (necessário antes do anúncio rodar)
+- [ ] Campanha Meta "Super Pacote" — vendas, R$ 10/dia, destino /categoria/educacao-infantil; criar pausada, depois ativar com aprovação
+- [ ] Instagram @liriodoce_papelaria ainda não ligado à Página/conta de anúncios — anúncio aparece no Instagram com o nome da Página até ligar
+- [ ] E-mail de confirmação de compra — aguardando o e-mail/domínio que o usuário vai obter
+- [ ] Pagamento real: assumir a conta Stripe (sair do modo de teste)
+- [ ] Combos, presente surpresa, banners, order bump

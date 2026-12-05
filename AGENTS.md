@@ -12,7 +12,8 @@
 ## Architecture
 - Public catalog reads go through `getCatalog` (src/lib/catalog.functions.ts) with a publishable-key client; pages never use static product lists. Why: admin edits must show up in the store.
 - Admin panel (/admin) writes directly via the browser client; RLS `has_role(admin)` is the real gate. Why: no duplicated server permission logic.
-- Product covers live in bucket `product-media` (public read policy); PDFs/ZIPs in private `product-files`, served only via `getDownloadUrl` signed links for paid orders. Why: protect paid files.
+- Product covers live in bucket `product-media` (private bucket with a public-read SELECT policy, served via `/api/public/media/$` because public buckets are blocked); PDFs/ZIPs in private `product-files`, served only via `getDownloadUrl` signed links for paid orders. Why: protect paid files.
 - Checkout: `createCheckout` (src/lib/checkout.functions.ts) recomputes totals from DB, creates a pending order, then a Stripe embedded session with one BRL `price_data` line; products are never synced to Stripe. Why: admin-managed catalog works without per-product Stripe setup.
 - Orders become paid only in `/api/public/payments/webhook` (signature verified, `webhook_events` dedupe, only pending→paid). Why: never trust the return page.
 - Checkout offers card, Pix and boleto explicitly (`payment_method_types`); boleto/async payments are fulfilled by `checkout.session.async_payment_succeeded`. Why: Brazilian buyers expect Pix; the Stripe account is BR.
+- Meta Pixel (`src/lib/meta-pixel.ts`) loads and sends only when `canTrack("advertising")` from `src/lib/consent.ts` allows; Purchase fires on the return page once per checkout session with the session id as event id. Why: consent rules and dedupe.
