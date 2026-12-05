@@ -3,38 +3,36 @@ import { getRequestHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { createStripeClient, getStripeErrorMessage } from "./stripe.server";
 import { createPendingOrder } from "./checkout.server";
-
-const uuid = z.string().regex(/^[0-9a-f-]{36}$/i);
-const input = z.object({
-  lines: z.array(z.object({ productId: uuid, quantity: z.number().int().min(1).max(20) })).min(1).max(50),
-  email: z.string().trim().email().max(200),
-  returnUrl: z.string().url().max(500),
-  environment: z.enum(["sandbox", "live"]),
-});
+import { checkoutInput } from "./checkout-input";
 
 export const createCheckout = createServerFn({ method: "POST" })
-  .inputValidator((d) => input.parse(d))
+  .inputValidator((d) => checkoutInput.parse(d))
   .handler(async ({ data }): Promise<{ clientSecret: string } | { error: string }> => {
     try {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       let userId: string | null = null;
+      let accountEmail: string | null = null;
       const auth = getRequestHeader("authorization");
       if (auth?.startsWith("Bearer ")) {
         const { data: u } = await supabaseAdmin.auth.getUser(auth.slice(7));
         userId = u.user?.id ?? null;
+        accountEmail = u.user?.email ?? null;
       }
-      const email = data.email.toLowerCase();
+      const email = (data.email ?? accountEmail ?? "").toLowerCase();
       const { orderId, totals } = await createPendingOrder({ lines: data.lines, email, userId, env: data.environment });
       const stripe = createStripeClient(data.environment);
-      const existing = await stripe.customers.list({ email, limit: 1 });
-      const customer = existing.data[0]?.id ?? (await stripe.customers.create({ email, ...(userId && { metadata: { userId } }) })).id;
+      let customer: string | undefined;
+      if (email) {
+        const existing = await stripe.customers.list({ email, limit: 1 });
+        customer = existing.data[0]?.id ?? (await stripe.customers.create({ email, ...(userId && { metadata: { userId } }) })).id;
+      }
       const description = totals.lines.map((l) => `${l.quantity}x ${l.name}`).join(", ").slice(0, 400);
       const session = await stripe.checkout.sessions.create({
         mode: "payment",
         ui_mode: "embedded_page",
         locale: "pt-BR",
         return_url: data.returnUrl,
-        customer,
+        ...(customer ? { customer } : { customer_creation: "always" as const }),
         // Brazilian payment methods: card, Pix (instant) and boleto (settles in days, paid via async webhook).
         payment_method_types: ["card", "pix", "boleto"],
         payment_method_options: { pix: { expires_after_seconds: 3600 }, boleto: { expires_after_days: 3 } },

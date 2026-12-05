@@ -1,14 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { type StripeEnv, verifyWebhook } from "@/lib/stripe.server";
 import { sendPurchaseConfirmation } from "@/lib/purchase-email.server";
+import { checkoutRecipient } from "@/lib/checkout-input";
 
 async function setOrder(session: any, status: "paid" | "failed" | "canceled") {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const orderId = session.metadata?.orderId;
   if (!orderId) return;
+  const email = checkoutRecipient(session);
   // Only move pending orders; paid orders are never downgraded.
   const { data: updated, error } = await supabaseAdmin.from("orders")
-    .update({ status, ...(status === "paid" && { paid_at: new Date().toISOString(), stripe_payment_intent: typeof session.payment_intent === "string" ? session.payment_intent : null }) })
+    .update({ status, ...(email && { email }), ...(status === "paid" && { paid_at: new Date().toISOString(), stripe_payment_intent: typeof session.payment_intent === "string" ? session.payment_intent : null }) })
     .eq("id", orderId).eq("status", "pending").select("id,total");
   if (error) throw new Error(error.message);
   const paidOrder = updated?.[0];

@@ -20,6 +20,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TermosDeUsoRouteImport } from './routes/termos-de-uso'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as CategoriaSlugRouteImport } from './routes/categoria/$slug'
+import { Route as CheckoutSlugRouteImport } from './routes/checkout/$slug'
 import { Route as CheckoutRetornoRouteImport } from './routes/checkout/retorno'
 import { Route as ProdutoSlugRouteImport } from './routes/produto/$slug'
 import { Route as ApiPublicMediaSplatRouteImport } from './routes/api/public/media/$'
@@ -80,6 +81,11 @@ const CategoriaSlugRoute = CategoriaSlugRouteImport.update({
   path: '/categoria/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckoutSlugRoute = CheckoutSlugRouteImport.update({
+  id: '/checkout/$slug',
+  path: '/checkout/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CheckoutRetornoRoute = CheckoutRetornoRouteImport.update({
   id: '/checkout/retorno',
   path: '/checkout/retorno',
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/termos-de-uso': typeof TermosDeUsoRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
+  '/checkout/$slug': typeof CheckoutSlugRoute
   '/checkout/retorno': typeof CheckoutRetornoRoute
   '/produto/$slug': typeof ProdutoSlugRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
@@ -136,6 +143,7 @@ export interface FileRoutesByTo {
   '/termos-de-uso': typeof TermosDeUsoRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
+  '/checkout/$slug': typeof CheckoutSlugRoute
   '/checkout/retorno': typeof CheckoutRetornoRoute
   '/produto/$slug': typeof ProdutoSlugRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
@@ -155,6 +163,7 @@ export interface FileRoutesById {
   '/termos-de-uso': typeof TermosDeUsoRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
+  '/checkout/$slug': typeof CheckoutSlugRoute
   '/checkout/retorno': typeof CheckoutRetornoRoute
   '/produto/$slug': typeof ProdutoSlugRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
@@ -174,6 +183,7 @@ export interface FileRouteTypes {
     | '/termos-de-uso'
     | '/admin'
     | '/categoria/$slug'
+    | '/checkout/$slug'
     | '/checkout/retorno'
     | '/produto/$slug'
     | '/api/public/media/$'
@@ -191,6 +201,7 @@ export interface FileRouteTypes {
     | '/termos-de-uso'
     | '/admin'
     | '/categoria/$slug'
+    | '/checkout/$slug'
     | '/checkout/retorno'
     | '/produto/$slug'
     | '/api/public/media/$'
@@ -209,6 +220,7 @@ export interface FileRouteTypes {
     | '/termos-de-uso'
     | '/_authenticated/admin'
     | '/categoria/$slug'
+    | '/checkout/$slug'
     | '/checkout/retorno'
     | '/produto/$slug'
     | '/api/public/media/$'
@@ -227,6 +239,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   TermosDeUsoRoute: typeof TermosDeUsoRoute
   CategoriaSlugRoute: typeof CategoriaSlugRoute
+  CheckoutSlugRoute: typeof CheckoutSlugRoute
   CheckoutRetornoRoute: typeof CheckoutRetornoRoute
   ProdutoSlugRoute: typeof ProdutoSlugRoute
   ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
@@ -313,6 +326,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CategoriaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checkout/$slug': {
+      id: '/checkout/$slug'
+      path: '/checkout/$slug'
+      fullPath: '/checkout/$slug'
+      preLoaderRoute: typeof CheckoutSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/checkout/retorno': {
       id: '/checkout/retorno'
       path: '/checkout/retorno'
@@ -373,6 +393,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   TermosDeUsoRoute: TermosDeUsoRoute,
   CategoriaSlugRoute: CategoriaSlugRoute,
+  CheckoutSlugRoute: CheckoutSlugRoute,
   CheckoutRetornoRoute: CheckoutRetornoRoute,
   ProdutoSlugRoute: ProdutoSlugRoute,
   ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,

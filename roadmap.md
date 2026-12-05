@@ -16,3 +16,4 @@
 - [ ] Ativar envio de e-mail — aguardando verificação DNS de pontotechsolutions.company
 - [ ] Pagamento real: assumir a conta Stripe (sair do modo de teste)
 - [ ] Combos, presente surpresa, banners, order bump
+- [x] Comprar agora acima do carrinho: pagamento direto pela Stripe sem conta obrigatória — conferido no celular e computador
