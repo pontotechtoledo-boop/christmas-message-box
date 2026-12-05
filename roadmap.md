@@ -11,9 +11,10 @@
 - [x] Rastreamento Meta (visitas, produto visto, carrinho, início do pagamento, compra) + aviso de cookies só onde a lei exige
 - [x] Site publicado com rastreamento, Pix e capas
 - [x] Campanha Meta "Super Pacote" ligada (vendas, R$ 10/dia) — em revisão da Meta
+- [x] Anúncio levando direto para a página do produto (botão de compra), não mais para a categoria
 - [ ] Instagram @liriodoce_papelaria ainda não ligado à Página/conta de anúncios — anúncio aparece no Instagram com o nome da Página até ligar
 - [x] E-mail de confirmação: download protegido, instruções ZIP, WhatsApp e e-mail de suporte
-- [ ] Ativar envio de e-mail — aguardando verificação DNS de pontotechsolutions.company
-- [ ] Pagamento real: assumir a conta Stripe (sair do modo de teste)
+- [x] Envio de e-mail ativado — domínio pontotechsolutions.company verificado
+- [x] Pagamento real na Stripe ativo (conta real vinculada)
 - [ ] Combos, presente surpresa, banners, order bump
 - [x] Comprar agora acima do carrinho: pagamento direto pela Stripe sem conta obrigatória — conferido no celular e computador
