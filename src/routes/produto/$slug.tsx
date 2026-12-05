@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { trackMeta } from "@/lib/meta-pixel";
 import { ChevronRight, Download, Mail, Heart, ShoppingBag, Check, ShieldCheck } from "lucide-react";
 import { addToCart } from "@/lib/cart";
 import { getRelatedProducts, storeName } from "@/data/products";
@@ -28,6 +29,7 @@ function ProductPage() {
   const { product, related: relatedProducts } = Route.useLoaderData();
   const [favorite, setFavorite] = useState(false);
   const [added, setAdded] = useState(false);
+  useEffect(() => { void trackMeta("ViewContent", { content_ids: [product.id], content_type: "product", content_name: product.name, value: product.price, currency: "BRL" }); }, [product.id, product.name, product.price]);
   return <><StoreHeader/><main className="mx-auto min-h-screen max-w-[1160px] px-4 py-6 sm:py-12">
     <div className="mb-6 flex flex-wrap items-center gap-1.5 text-[10px] sm:mb-8 sm:gap-2 sm:text-[11px] text-slate-400"><a href="/">Início</a><ChevronRight size={12}/><a href="/produtos">Produtos</a><ChevronRight size={12}/><span className="text-slate-600">{product.name}</span></div>
     <div className="grid gap-9 lg:grid-cols-2 lg:gap-14">

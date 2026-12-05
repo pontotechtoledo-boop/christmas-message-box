@@ -35,6 +35,9 @@ export const createCheckout = createServerFn({ method: "POST" })
         locale: "pt-BR",
         return_url: data.returnUrl,
         customer,
+        // Brazilian payment methods: card, Pix (instant) and boleto (settles in days, paid via async webhook).
+        payment_method_types: ["card", "pix", "boleto"],
+        payment_method_options: { pix: { expires_after_seconds: 3600 }, boleto: { expires_after_days: 3 } },
         line_items: [{ quantity: 1, price_data: { currency: "brl", unit_amount: Math.round(totals.total * 100), product_data: { name: "Pedido Lírio Doce", description } } }],
         payment_intent_data: { description },
         metadata: { orderId, ...(userId && { userId }) },

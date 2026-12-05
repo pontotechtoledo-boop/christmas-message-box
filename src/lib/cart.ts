@@ -1,3 +1,4 @@
+import { trackMeta } from "./meta-pixel";
 export type CartItem = {
   productId: string;
   slug: string;
@@ -36,6 +37,7 @@ export function addToCart(product: Omit<CartItem, "quantity">, quantity = 1) {
   if (existing) existing.quantity += quantity;
   else cart.push({ ...product, quantity });
   writeCart(cart);
+  void trackMeta("AddToCart", { content_ids: [product.productId], content_type: "product", value: product.price * quantity, currency: "BRL" });
   return cart;
 }
 

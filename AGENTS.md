@@ -15,3 +15,4 @@
 - Product covers live in bucket `product-media` (public read policy); PDFs/ZIPs in private `product-files`, served only via `getDownloadUrl` signed links for paid orders. Why: protect paid files.
 - Checkout: `createCheckout` (src/lib/checkout.functions.ts) recomputes totals from DB, creates a pending order, then a Stripe embedded session with one BRL `price_data` line; products are never synced to Stripe. Why: admin-managed catalog works without per-product Stripe setup.
 - Orders become paid only in `/api/public/payments/webhook` (signature verified, `webhook_events` dedupe, only pending→paid). Why: never trust the return page.
+- Checkout offers card, Pix and boleto explicitly (`payment_method_types`); boleto/async payments are fulfilled by `checkout.session.async_payment_succeeded`. Why: Brazilian buyers expect Pix; the Stripe account is BR.
