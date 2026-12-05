@@ -12,6 +12,7 @@
 - [x] Site publicado com rastreamento, Pix e capas
 - [x] Campanha Meta "Super Pacote" ligada (vendas, R$ 10/dia) — em revisão da Meta
 - [ ] Instagram @liriodoce_papelaria ainda não ligado à Página/conta de anúncios — anúncio aparece no Instagram com o nome da Página até ligar
-- [ ] E-mail de confirmação de compra — aguardando o e-mail/domínio que o usuário vai obter
+- [x] E-mail de confirmação: download protegido, instruções ZIP, WhatsApp e e-mail de suporte
+- [ ] Ativar envio de e-mail — aguardando verificação DNS de pontotechsolutions.company
 - [ ] Pagamento real: assumir a conta Stripe (sair do modo de teste)
 - [ ] Combos, presente surpresa, banners, order bump

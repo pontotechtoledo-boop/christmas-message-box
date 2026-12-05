@@ -7,6 +7,10 @@ export const Route = createFileRoute("/termos-de-uso")({
   head: () => ({ meta: [
     { title: "Termos de uso | " + storeName },
     { name: "description", content: "Consulte as condições de uso e compra de produtos digitais." },
+    { property: "og:title", content: "Termos de uso | " + storeName },
+    { property: "og:description", content: "Consulte as condições de uso e compra de produtos digitais." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ]}),
   component: TermsPage,
 });

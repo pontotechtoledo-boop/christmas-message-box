@@ -10,7 +10,14 @@ import { storeName } from "@/data/products";
 
 export const Route = createFileRoute("/checkout/retorno")({
   validateSearch: (s: Record<string, unknown>): { session_id?: string | undefined } => ({ session_id: typeof s["session_id"] === "string" ? s["session_id"] : undefined }),
-  head: () => ({ meta: [{ title: `Pedido recebido | ${storeName}` }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+    { title: `Pedido recebido | ${storeName}` }, { name: "robots", content: "noindex" },
+    { name: "description", content: "Acompanhe a confirmação do seu pagamento e seus materiais digitais." },
+    { property: "og:title", content: `Pedido recebido | ${storeName}` },
+    { property: "og:description", content: "Acompanhe a confirmação do seu pagamento e seus materiais digitais." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: ReturnPage,
 });
 

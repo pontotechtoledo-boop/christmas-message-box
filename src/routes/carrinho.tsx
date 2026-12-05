@@ -12,6 +12,10 @@ export const Route = createFileRoute("/carrinho")({
   head: () => ({ meta: [
     { title: "Meu carrinho | " + storeName },
     { name: "description", content: "Revise seus produtos digitais antes de pagar com segurança." },
+    { property: "og:title", content: "Meu carrinho | " + storeName },
+    { property: "og:description", content: "Revise seus produtos digitais antes de pagar com segurança." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ]}),
   loader: () => getCatalog(),
   component: CartPage,

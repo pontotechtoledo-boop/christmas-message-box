@@ -21,6 +21,9 @@ export const Route = createFileRoute("/produto/$slug")({
     { title: loaderData ? `${loaderData.product.name} | ${storeName}` : storeName },
     { name: "description", content: loaderData?.product.shortDescription || "Conheça nosso material digital." },
     { property: "og:type", content: "product" },
+    { property: "og:title", content: loaderData ? `${loaderData.product.name} | ${storeName}` : storeName },
+    { property: "og:description", content: loaderData?.product.shortDescription || "Conheça nosso material digital." },
+    { name: "twitter:card", content: "summary" },
   ]}),
   component: ProductPage,
 });

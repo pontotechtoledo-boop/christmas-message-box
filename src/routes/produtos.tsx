@@ -10,6 +10,10 @@ export const Route = createFileRoute("/produtos")({
   head: () => ({ meta: [
     { title: "Todos os produtos | " + storeName },
     { name: "description", content: "Explore os materiais digitais disponíveis na loja." },
+    { property: "og:title", content: "Todos os produtos | " + storeName },
+    { property: "og:description", content: "Explore os materiais digitais disponíveis na loja." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ]}),
   loader: () => getCatalog(),
   errorComponent: ({ error }) => <div role="alert" className="p-10 text-center">Não foi possível carregar: {error instanceof Error ? error.message : String(error)}</div>,

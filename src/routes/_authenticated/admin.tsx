@@ -16,6 +16,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
     { property: "og:title", content: `Painel | ${storeName}` },
     { property: "og:description", content: "Gestão de produtos, pedidos e promoções." },
     { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
     { name: "robots", content: "noindex" },
   ]}),
   component: AdminPage,

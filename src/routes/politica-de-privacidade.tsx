@@ -7,6 +7,10 @@ export const Route = createFileRoute("/politica-de-privacidade")({
   head: () => ({ meta: [
     { title: "Política de privacidade | " + storeName },
     { name: "description", content: "Saiba como os dados pessoais são tratados nesta loja." },
+    { property: "og:title", content: "Política de privacidade | " + storeName },
+    { property: "og:description", content: "Saiba como os dados pessoais são tratados nesta loja." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ]}),
   component: PrivacyPage,
 });

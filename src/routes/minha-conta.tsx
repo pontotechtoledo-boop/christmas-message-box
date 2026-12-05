@@ -11,6 +11,7 @@ export const Route = createFileRoute("/minha-conta")({
     { property: "og:title", content: "Minha conta | " + storeName },
     { property: "og:description", content: "Seus pedidos e downloads." },
     { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ]}),
   component: CustomerAccountPage,
 });

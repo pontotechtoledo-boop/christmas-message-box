@@ -15,6 +15,10 @@ export const Route = createFileRoute("/categoria/$slug")({
   head: ({ loaderData }) => ({ meta: [
     { title: `${loaderData?.category || "Categoria"} | ${storeName}` },
     { name: "description", content: "Explore os materiais digitais desta categoria." },
+    { property: "og:title", content: `${loaderData?.category || "Categoria"} | ${storeName}` },
+    { property: "og:description", content: `Materiais digitais de ${loaderData?.category || "nossa loja"}.` },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ]}),
   component: CategoryPage,
 });
