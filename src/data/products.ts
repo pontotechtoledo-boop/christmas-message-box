@@ -18,6 +18,7 @@ export type StoreProduct = {
   originalPrice?: number | undefined;
   isAdult?: boolean;
   gallery?: string[];
+  usageInstructions?: string | undefined;
 };
 
 export const storeName = "Lírio Doce";
