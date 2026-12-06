@@ -4,4 +4,4 @@ export type Review = { name: string; city?: string; text: string; rating: 1 | 2 
 export const productReviews: Record<string, Review[]> = {};
 
 // Store guarantee in days; null hides the guarantee badge until the owner confirms one.
-export const guaranteeDays: number | null = null;
+export const guaranteeDays: number | null = 7;

@@ -22,4 +22,4 @@
 ## Página do produto (conversão)
 - [x] Selos de confiança, barra "Comprar agora" fixa no celular
 - [ ] Avaliações 5 estrelas — aguardando depoimentos reais do dono (src/data/reviews.ts)
-- [ ] Selo de garantia — aguardando o dono confirmar se há garantia e o prazo
+- [x] Selo de garantia de 7 dias
