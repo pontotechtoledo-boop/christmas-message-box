@@ -7,7 +7,7 @@ export function TrustBadges() {
   const items = [
     { icon: Zap, title: "Entrega imediata", text: "Link de download no seu e-mail logo após o pagamento" },
     { icon: Lock, title: "Pagamento seguro", text: "Pix, cartão ou boleto, sem cadastro" },
-    ...(guaranteeDays ? [{ icon: ShieldCheck, title: `Garantia de ${guaranteeDays} dias`, text: "Seu dinheiro de volta se não gostar" }] : []),
+    ...(guaranteeDays ? [{ icon: ShieldCheck, title: `Garantia de ${guaranteeDays} dias`, text: "" }] : []),
     { icon: MessageCircle, title: "Suporte no WhatsApp", text: "(45) 98801-8222" },
   ];
   return <ul className="mt-5 grid grid-cols-2 gap-2.5">{items.map(({ icon: Icon, title, text }) => <li key={title} className="flex min-w-0 gap-2.5 rounded-lg bg-[#fff6dc] p-3"><Icon size={18} className="shrink-0 text-[#c72570]"/><span className="min-w-0 text-[11px] leading-4 text-slate-600"><b className="block text-xs text-slate-800">{title}</b>{text}</span></li>)}</ul>;
