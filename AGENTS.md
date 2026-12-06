@@ -19,3 +19,4 @@
 - Orders become paid only in `/api/public/payments/webhook` (signature verified, `webhook_events` dedupe, only pending→paid). Why: never trust the return page.
 - Checkout shares explicit card, Pix and boleto settings in `checkout-payment-options.ts`, disables the Link wallet and phone collection; boleto/async payments are fulfilled by `checkout.session.async_payment_succeeded`. Why: keep direct and cart payments free of Link confirmation steps while preserving Brazilian payment methods.
 - Meta Pixel (`src/lib/meta-pixel.ts`) loads and sends only when `canTrack("advertising")` from `src/lib/consent.ts` allows; Purchase fires on the return page once per checkout session with the session id as event id. Why: consent rules and dedupe.
+- Product reviews and guarantee live in `src/data/reviews.ts` and render only when filled with owner-supplied real data. Why: never show invented testimonials or policies.

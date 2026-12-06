@@ -18,3 +18,8 @@
 - [x] Pagamento real na Stripe ativo (conta real vinculada)
 - [ ] Combos, presente surpresa, banners, order bump
 - [x] Comprar agora acima do carrinho: pagamento direto pela Stripe sem conta obrigatória — conferido no celular e computador
+
+## Página do produto (conversão)
+- [x] Selos de confiança, barra "Comprar agora" fixa no celular
+- [ ] Avaliações 5 estrelas — aguardando depoimentos reais do dono (src/data/reviews.ts)
+- [ ] Selo de garantia — aguardando o dono confirmar se há garantia e o prazo

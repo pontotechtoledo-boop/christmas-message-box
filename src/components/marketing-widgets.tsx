@@ -26,7 +26,7 @@ export function SurpriseOffer({ campaign }: { campaign?: PromoCampaign | null })
   }
 
   return <>
-    <button onClick={() => setOpen(true)} className="fixed bottom-24 right-5 z-40 flex items-center gap-2 rounded-full border-2 border-white bg-[#d92f78] px-4 py-3 text-xs font-black text-white shadow-xl shadow-[#d92f78]/25 transition hover:-translate-y-1 hover:bg-[#b51d64]" aria-label="Abrir presente surpresa">
+    <button onClick={() => setOpen(true)} className="fixed bottom-24 right-5 z-40 max-lg:[body:has([data-buy-bar])_&]:bottom-44 flex items-center gap-2 rounded-full border-2 border-white bg-[#d92f78] px-4 py-3 text-xs font-black text-white shadow-xl shadow-[#d92f78]/25 transition hover:-translate-y-1 hover:bg-[#b51d64]" aria-label="Abrir presente surpresa">
       <Gift size={17}/> Você ganhou um presente!
     </button>
     {open && <div role="dialog" aria-modal="true" aria-labelledby="surprise-title" className="fixed inset-0 z-[70] flex items-center justify-center bg-[#34213a]/65 p-4" onClick={() => setOpen(false)}>
