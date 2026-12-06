@@ -10,7 +10,7 @@ Quero que você copie a estrutura desse site e me entregue uma versão inicial p
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://christmas-message-box.lovable.app
+**Live app**: https://liriodoce.lovable.app
 
 ## Build with Lovable
 

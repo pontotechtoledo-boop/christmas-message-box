@@ -21,7 +21,7 @@ function PurchaseConfirmation({ orderId = '', downloads = [] }: Props) {
           <Text><strong>{file.name}</strong></Text>
           <Button href={file.url} style={{ backgroundColor: colors.accent, color: colors.paper, padding: '14px 22px', borderRadius: '6px' }}>Baixar arquivo ZIP / PDF</Button>
         </Section>)}
-        <Text>Os links acima são pessoais e válidos por 7 dias. Salve os arquivos no seu aparelho e não compartilhe esta mensagem. Depois desse prazo, peça um novo link ao suporte ou acesse seus downloads em <Link href="https://christmas-message-box.lovable.app/minha-conta">Minha Conta</Link> usando o mesmo e-mail da compra.</Text>
+        <Text>Os links acima são pessoais e válidos por 7 dias. Salve os arquivos no seu aparelho e não compartilhe esta mensagem. Depois desse prazo, peça um novo link ao suporte ou acesse seus downloads em <Link href="https://liriodoce.lovable.app/minha-conta">Minha Conta</Link> usando o mesmo e-mail da compra.</Text>
         <Hr />
         <Heading as="h2">Como descompactar o ZIP</Heading>
         <Text><strong>Android:</strong> abra o aplicativo Arquivos (ou Files do Google), encontre o ZIP em Downloads, toque nele e escolha Extrair. Os PDFs ficam na pasta extraída.</Text>
@@ -41,5 +41,5 @@ export const template = {
   component: PurchaseConfirmation,
   subject: 'Compra confirmada — seus materiais da Lírio Doce',
   displayName: 'Confirmação de compra e download',
-  previewData: { orderId: 'Pedido de exemplo', downloads: [{ name: 'Super Pacote Educativo — 10 materiais', url: 'https://christmas-message-box.lovable.app/minha-conta' }] },
+  previewData: { orderId: 'Pedido de exemplo', downloads: [{ name: 'Super Pacote Educativo — 10 materiais', url: 'https://liriodoce.lovable.app/minha-conta' }] },
 } satisfies TemplateEntry
