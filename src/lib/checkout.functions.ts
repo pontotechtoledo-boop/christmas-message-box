@@ -20,7 +20,7 @@ export const createCheckout = createServerFn({ method: "POST" })
         accountEmail = u.user?.email ?? null;
       }
       const email = (data.email ?? accountEmail ?? "").toLowerCase();
-      const { orderId, totals } = await createPendingOrder({ lines: data.lines, email, userId, env: data.environment });
+      const { orderId, totals } = await createPendingOrder({ lines: data.lines, bumpProductId: data.bumpProductId, email, userId, env: data.environment });
       const stripe = createStripeClient(data.environment);
       let customer: string | undefined;
       if (email) {

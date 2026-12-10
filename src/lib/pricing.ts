@@ -8,7 +8,7 @@ export type Coupon = {
 };
 export type Tier = { id: string; minSubtotal: number; discountType: "percent" | "fixed"; discountValue: number; label: string };
 export type Combo = { id: string; name: string; productIds: string[]; comboPrice: number };
-export type Discount = { kind: "combo" | "tier" | "coupon"; id: string; label: string; amount: number };
+export type Discount = { kind: "combo" | "tier" | "coupon" | "bump"; id: string; label: string; amount: number };
 
 const round = (n: number) => Math.round(n * 100) / 100;
 
@@ -81,6 +81,27 @@ export function calculateTotals(args: {
     lines: lines.map((l) => ({ productId: l.product.id, name: l.product.name, unitPrice: unitPrice(l.product), quantity: l.quantity })),
     subtotal, discounts, discountTotal, total: round(Math.max(0, subtotal - discountTotal)),
     couponError, reachedTier: reached, nextTier, missingForNextTier: nextTier ? round(nextTier.minSubtotal - subtotal) : 0,
+  };
+}
+
+// Order bump: the extra product offered at checkout costs half of its current price.
+export function bumpPrice(currentPrice: number) {
+  return round(currentPrice / 2);
+}
+
+type Totals = ReturnType<typeof calculateTotals>;
+// Adds one unit of the bump product at half price; never applies when it is already being bought.
+export function applyOrderBump(totals: Totals, bump: PricedProduct): Totals {
+  if (totals.lines.length === 0 || totals.lines.some((l) => l.productId === bump.id)) return totals;
+  const full = unitPrice(bump);
+  const charged = bumpPrice(full);
+  const discounts = [...totals.discounts, { kind: "bump" as const, id: bump.id, label: `Oferta especial ${bump.name}`, amount: round(full - charged) }];
+  return {
+    ...totals,
+    lines: [...totals.lines, { productId: bump.id, name: bump.name, unitPrice: charged, quantity: 1 }],
+    subtotal: round(totals.subtotal + full), discounts,
+    discountTotal: round(discounts.reduce((s, d) => s + d.amount, 0)),
+    total: round(totals.total + charged),
   };
 }
 

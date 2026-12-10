@@ -43,7 +43,7 @@ export const getCatalog = createServerFn({ method: "GET" }).handler(async (): Pr
         format: (["PDF", "PNG", "ZIP"].includes(p.format) ? p.format : "Digital") as StoreProduct["format"],
         status: "published", featured: p.is_featured, isNew: p.is_new, isAdult: p.is_adult || Boolean(cat?.is_adult),
         image: img(p.image_url), gallery: p.gallery.map((g) => img(g)!).filter(Boolean),
-        publishedAt: p.published_at ?? undefined, details: p.details, usageInstructions: p.usage_instructions ?? undefined,
+        publishedAt: p.published_at ?? undefined, details: p.details, usageInstructions: p.usage_instructions ?? undefined, hasFile: Boolean(p.file_path),
       } satisfies StoreProduct;
     }),
   };

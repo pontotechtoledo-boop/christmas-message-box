@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const checkoutInput = z.object({
   lines: z.array(z.object({ productId: z.string().uuid(), quantity: z.number().int().min(1).max(20) })).min(1).max(50),
+  bumpProductId: z.string().uuid().optional(),
   email: z.string().trim().email().max(200).optional(),
   returnUrl: z.string().url().max(500),
   environment: z.enum(["sandbox", "live"]),

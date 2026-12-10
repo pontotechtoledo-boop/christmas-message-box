@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateTotals, filterSafeRecommendations, type Coupon } from "@/lib/pricing";
+import { applyOrderBump, calculateTotals, filterSafeRecommendations, type Coupon } from "@/lib/pricing";
 
 const A = { id: "a", name: "A", price: 10, promoPrice: null, categoryId: "c1" };
 const B = { id: "b", name: "B", price: 15, promoPrice: null, categoryId: "c2" };
@@ -40,5 +40,21 @@ describe("pricing rules", () => {
   });
   it("never recommends +18 products in kids context", () => {
     expect(filterSafeRecommendations({ isKids: true }, [{ isAdult: true }, { isAdult: false }])).toHaveLength(1);
+  });
+});
+
+describe("oferta extra no pagamento (order bump)", () => {
+  it("produto de R$10 + oferta de R$10 pela metade cobra R$15", () => {
+    const base = calculateTotals({ lines: [{ productId: "a", quantity: 1 }], products: [A] });
+    const r = applyOrderBump(base, { id: "o", name: "Oferta", price: 15.9, promoPrice: 10, categoryId: null });
+    expect(r.total).toBe(15);
+    expect(r.lines.map((l) => [l.productId, l.unitPrice])).toEqual([["a", 10], ["o", 5]]);
+  });
+  it("sem marcar a oferta o cliente paga só o produto escolhido", () => {
+    expect(calculateTotals({ lines: [{ productId: "a", quantity: 1 }], products: [A] }).total).toBe(10);
+  });
+  it("não dá o desconto de novo em produto que já está na compra", () => {
+    const base = calculateTotals({ lines: [{ productId: "a", quantity: 1 }], products: [A] });
+    expect(applyOrderBump(base, A).total).toBe(10);
   });
 });

@@ -19,6 +19,7 @@ export type StoreProduct = {
   isAdult?: boolean;
   gallery?: string[];
   usageInstructions?: string | undefined;
+  hasFile?: boolean;
 };
 
 export const storeName = "Lírio Doce";
