@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Caixa de Mensagens Natal Cristão retirada da loja (desativada por ter pedidos vinculados); exclusão com confirmação adicionada ao painel e conferida
 - [x] Banco, regras de acesso, preços no servidor
 - [x] Loja lendo do banco
 - [x] Login, cadastro, recuperar senha, Minha Conta com pedidos/downloads

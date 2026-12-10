@@ -3,6 +3,8 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { slugify, storeName } from "@/data/products";
+import { Button } from "@/components/ui/button";
+import { DeleteProductButton } from "@/components/delete-product-button";
 
 type Product = Database["public"]["Tables"]["products"]["Row"];
 type Category = Database["public"]["Tables"]["categories"]["Row"];
@@ -115,7 +117,10 @@ function Products() {
     <div className="flex gap-2 md:col-span-2"><button disabled={busy} className={btn}>{busy ? "Salvando…" : "Salvar"}</button><button type="button" onClick={() => setEdit(null)} className="text-xs underline">Cancelar</button></div>
   </form>;
   return <section className="rounded-2xl bg-white p-6"><div className="mb-4 flex justify-between"><h2 className="font-black">Produtos</h2><button className={btn} onClick={() => setEdit({ ...emptyProduct })}>Novo produto</button></div>
-    <table className="w-full text-sm"><tbody>{list.map((p) => <tr key={p.id} className="border-t"><td className="py-2">{p.name}</td><td>{money(p.price)}</td><td className="text-xs">{p.status === "published" ? "Publicado" : p.status === "draft" ? "Rascunho" : "Inativo"}</td><td className="text-xs">{p.file_path ? "Arquivo ✓" : "Sem arquivo"}</td><td className="text-right"><button className="text-xs font-bold text-[#c72570]" onClick={() => setEdit({ ...emptyProduct, ...p, id: p.id, price: Number(p.price), promo_price: p.promo_price == null ? null : Number(p.promo_price) })}>Editar</button></td></tr>)}</tbody></table></section>;
+    {msg && <p role="status" className="mb-3 text-sm text-foreground">{msg}</p>}
+    <div className="overflow-x-auto"><table className="w-full text-sm"><tbody>{list.map((p) => <tr key={p.id} className="border-t"><td className="min-w-48 py-2">{p.name}</td><td className="whitespace-nowrap px-2">{money(p.price)}</td><td className="px-2 text-xs">{p.status === "published" ? "Publicado" : p.status === "draft" ? "Rascunho" : "Inativo"}</td><td className="whitespace-nowrap px-2 text-xs">{p.file_path ? "Arquivo ✓" : "Sem arquivo"}</td><td><div className="flex justify-end gap-1"><Button variant="ghost" size="sm" onClick={() => setEdit({ ...emptyProduct, ...p, id: p.id, price: Number(p.price), promo_price: p.promo_price == null ? null : Number(p.promo_price) })}>Editar</Button><DeleteProductButton product={p} onDeleted={(message) => { setMsg(message); load(); }}/></div></td></tr>)}</tbody></table></div>
+    {list.length === 0 && <p className="py-4 text-sm text-muted-foreground">Nenhum produto cadastrado.</p>}
+  </section>;
 }
 
 function Categories() {
