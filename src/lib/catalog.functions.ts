@@ -35,10 +35,23 @@ export const getCatalog = createServerFn({ method: "GET" }).handler(async (): Pr
     categories: cats.data.map((c) => ({ id: c.id, name: c.name, slug: c.slug, isKids: c.is_kids, isAdult: c.is_adult })),
     products: prods.data.map((p) => {
       const cat = p.category_id ? catById.get(p.category_id) : undefined;
+      const storedPrice = Number(p.price);
+      const storedPromoPrice = p.promo_price == null ? null : Number(p.promo_price);
+      // Display the lower value as the current price even if the two price fields
+      // were accidentally entered in reverse order in the admin panel.
+      const currentPrice = storedPromoPrice != null && storedPromoPrice > 0
+        ? Math.min(storedPrice, storedPromoPrice)
+        : storedPrice;
+      const crossedOutPrice = storedPromoPrice != null && storedPromoPrice > 0 && storedPromoPrice !== storedPrice
+        ? Math.max(storedPrice, storedPromoPrice)
+        : undefined;
+      const displayName = p.slug === "pacotao-educativo-7-materiais-digitais-233-paginas"
+        ? "Pacotão Educativo – 7 Materiais Digitais com 233 Páginas"
+        : p.name;
       return {
-        id: p.id, slug: p.slug, name: p.name, category: cat?.name ?? "", categorySlug: cat?.slug ?? "",
-        price: Number(p.promo_price != null && p.promo_price < p.price ? p.promo_price : p.price),
-        originalPrice: p.promo_price != null && p.promo_price < p.price ? Number(p.price) : undefined,
+        id: p.id, slug: p.slug, name: displayName, category: cat?.name ?? "", categorySlug: cat?.slug ?? "",
+        price: currentPrice,
+        originalPrice: crossedOutPrice,
         description: p.description, shortDescription: p.short_description,
         format: (["PDF", "PNG", "ZIP"].includes(p.format) ? p.format : "Digital") as StoreProduct["format"],
         status: "published", featured: p.is_featured, isNew: p.is_new, isAdult: p.is_adult || Boolean(cat?.is_adult),
