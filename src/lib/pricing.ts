@@ -105,6 +105,11 @@ export function applyOrderBump(totals: Totals, bump: PricedProduct): Totals {
   };
 }
 
+// Adds up to three optional products at 50% off each. Server validation decides eligibility.
+export function applyOrderBumps(totals: Totals, bumps: PricedProduct[]): Totals {
+  return bumps.slice(0, 3).reduce((current, bump) => applyOrderBump(current, bump), totals);
+}
+
 // +18 products are never shown on kids/educational contexts
 export function filterSafeRecommendations<T extends { isAdult: boolean }>(context: { isKids: boolean }, items: T[]) {
   return context.isKids ? items.filter((i) => !i.isAdult) : items;
