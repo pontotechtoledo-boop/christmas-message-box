@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { EmbeddedCheckout, EmbeddedCheckoutProvider } from "@stripe/react-stripe-js";
-import { LoaderCircle, RotateCcw } from "lucide-react";
+import { LoaderCircle, RotateCcw, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { createCheckout } from "@/lib/checkout.functions";
 import { getStripe, getStripeEnvironment, paymentsConfigured, paymentsTestMode } from "@/lib/stripe";
@@ -11,15 +11,16 @@ import { bumpPrice } from "@/lib/pricing";
 export type CheckoutOffer = { id: string; name: string; price: number; image?: string | undefined };
 const brl = (value: number) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
-export function DirectCheckout({ productId, price, offer }: { productId: string; price: number; offer?: CheckoutOffer | null }) {
+export function DirectCheckout({ productId, price, offers = [] }: { productId: string; price: number; offers?: CheckoutOffer[] }) {
   const start = useServerFn(createCheckout);
   const [secret, setSecret] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const [withOffer, setWithOffer] = useState(false);
+  const [selectedOfferIds, setSelectedOfferIds] = useState<string[]>([]);
   const tracked = useRef(false);
-  const bumpId = withOffer && offer ? offer.id : undefined;
-  const offerPrice = offer ? bumpPrice(offer.price) : 0;
+  const selectedOffers = useMemo(() => offers.filter((offer) => selectedOfferIds.includes(offer.id)), [offers, selectedOfferIds]);
+  const addOnTotal = selectedOffers.reduce((sum, offer) => sum + bumpPrice(offer.price), 0);
+  const selectedKey = selectedOfferIds.slice().sort().join(",");
 
   useEffect(() => {
     if (!paymentsConfigured) return;
@@ -30,7 +31,8 @@ export function DirectCheckout({ productId, price, offer }: { productId: string;
       tracked.current = true;
       void trackMeta("InitiateCheckout", { content_ids: [productId], num_items: 1, value: price, currency: "BRL" });
     }
-    void start({ data: { lines: [{ productId, quantity: 1 }], ...(bumpId && { bumpProductId: bumpId }), returnUrl: `${window.location.origin}/checkout/retorno?session_id={CHECKOUT_SESSION_ID}`, environment: getStripeEnvironment() } })
+    const bumpProductIds = selectedKey ? selectedKey.split(",") : [];
+    void start({ data: { lines: [{ productId, quantity: 1 }], ...(bumpProductIds.length ? { bumpProductIds } : {}), returnUrl: `${window.location.origin}/checkout/retorno?session_id={CHECKOUT_SESSION_ID}`, environment: getStripeEnvironment() } })
       .then((result) => {
         if (!active) return;
         if ("error" in result) setError(result.error);
@@ -38,26 +40,41 @@ export function DirectCheckout({ productId, price, offer }: { productId: string;
         else setError("Não foi possível abrir o pagamento. Tente novamente.");
       }).catch((err: unknown) => { if (active) setError(err instanceof Error ? err.message : "Não foi possível abrir o pagamento."); });
     return () => { active = false; };
-  }, [start, productId, price, attempt, bumpId]);
+  }, [start, productId, price, attempt, selectedKey]);
+
+  const toggleOffer = (id: string) => {
+    setSelectedOfferIds((current) => current.includes(id)
+      ? current.filter((item) => item !== id)
+      : current.length < 3 ? [...current, id] : current);
+  };
 
   if (!paymentsConfigured) return <p role="alert" className="text-destructive">Pagamentos ainda não estão liberados nesta versão.</p>;
   return <>
     {paymentsTestMode && <p className="mb-4 rounded-lg bg-secondary p-3 text-sm text-secondary-foreground">Modo de teste: nenhum valor real é cobrado.</p>}
-    {offer && <div className="mb-5 rounded-xl border-2 border-dashed border-primary bg-secondary/40 p-4">
-      <span className="inline-block rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary-foreground">Oferta exclusiva · 50% OFF</span>
-      <label className="mt-3 grid cursor-pointer grid-cols-[auto_4.5rem_minmax(0,1fr)] items-start gap-3">
-        <input type="checkbox" checked={withOffer} onChange={(event) => setWithOffer(event.target.checked)} className="mt-1 size-6 shrink-0 accent-primary"/>
-        {offer.image
-          ? <img src={offer.image} alt={offer.name} loading="lazy" className="block size-[4.5rem] shrink-0 rounded-lg bg-white object-contain p-1"/>
-          : <span aria-hidden="true" className="flex size-[4.5rem] shrink-0 items-center justify-center rounded-lg bg-white text-2xl">📚</span>}
-        <span className="min-w-0 text-sm text-foreground">
-          <strong className="block text-base">Sim, quero adicionar por apenas mais {brl(offerPrice)}</strong>
-          <span className="mt-1 block">{offer.name}</span>
-          <span className="mt-1 block text-muted-foreground">De <s>{brl(offer.price)}</s> por <strong className="text-foreground">{brl(offerPrice)}</strong> somente nesta compra. Você recebe os dois materiais no mesmo e-mail.</span>
-        </span>
-      </label>
-      <p aria-live="polite" className="mt-3 border-t border-border pt-3 text-sm font-bold text-foreground">Total a pagar: {brl(price + (withOffer ? offerPrice : 0))}</p>
-    </div>}
+    {offers.length > 0 && <section className="mb-5 rounded-xl border-2 border-dashed border-primary bg-secondary/40 p-4">
+      <span className="inline-block rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary-foreground">Ofertas relacionadas · Até 50% OFF</span>
+      <h2 className="mt-3 text-lg font-bold text-foreground">🎁 Aproveite para adicionar mais materiais!</h2>
+      <p className="mt-1 text-sm text-muted-foreground">Selecionamos até 3 produtos da mesma categoria. Cada item escolhido ganha 50% de desconto nesta compra.</p>
+      <div className="mt-4 space-y-3">
+        {offers.map((offer) => {
+          const checked = selectedOfferIds.includes(offer.id);
+          const discounted = bumpPrice(offer.price);
+          return <label key={offer.id} className={`grid cursor-pointer grid-cols-[auto_4.5rem_minmax(0,1fr)] items-start gap-3 rounded-lg border p-3 transition-colors ${checked ? "border-primary bg-primary/5" : "border-border bg-background"}`}>
+            <input type="checkbox" checked={checked} onChange={() => toggleOffer(offer.id)} disabled={!checked && selectedOfferIds.length >= 3} className="mt-1 size-5 shrink-0 accent-primary"/>
+            {offer.image
+              ? <img src={offer.image} alt={offer.name} loading="lazy" className="block size-[4.5rem] shrink-0 rounded-lg bg-white object-contain p-1"/>
+              : <span aria-hidden="true" className="flex size-[4.5rem] shrink-0 items-center justify-center rounded-lg bg-white text-2xl">📚</span>}
+            <span className="min-w-0 text-sm text-foreground">
+              <strong className="block">{offer.name}</strong>
+              <span className="mt-1 flex flex-wrap items-center gap-2"><s className="text-xs text-muted-foreground">{brl(offer.price)}</s><b className="text-base text-primary">{brl(discounted)}</b><span className="rounded bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">50% OFF</span></span>
+              {checked && <span className="mt-1 flex items-center gap-1 text-xs font-semibold text-primary"><Check size={13}/>Adicionado à compra</span>}
+            </span>
+          </label>;
+        })}
+      </div>
+      <p aria-live="polite" className="mt-4 border-t border-border pt-3 text-sm font-bold text-foreground">Total a pagar: {brl(price + addOnTotal)}{selectedOffers.length > 0 && <span className="ml-2 text-xs font-normal text-muted-foreground">({selectedOffers.length} {selectedOffers.length === 1 ? "produto adicional" : "produtos adicionais"})</span>}</p>
+      {selectedOfferIds.length >= 3 && <p className="mt-1 text-xs text-muted-foreground">Você selecionou o limite de 3 produtos adicionais.</p>}
+    </section>}
     {error ? <div role="alert" className="py-8 text-center"><p className="text-destructive">{error}</p><Button variant="outline" className="mt-4" onClick={() => setAttempt((value) => value + 1)}><RotateCcw/>Tentar novamente</Button></div>
       : secret ? <EmbeddedCheckoutProvider key={secret} stripe={getStripe()} options={{ clientSecret: secret }}><EmbeddedCheckout/></EmbeddedCheckoutProvider>
       : <div role="status" className="flex min-h-64 items-center justify-center gap-3 text-muted-foreground"><LoaderCircle className="animate-spin motion-reduce:animate-none"/>Abrindo pagamento seguro…</div>}
