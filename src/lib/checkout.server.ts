@@ -6,9 +6,9 @@ export type CheckoutLine = { productId: string; quantity: number };
 export async function createPendingOrder(args: { lines: CheckoutLine[]; bumpProductIds?: string[] | undefined; bumpProductId?: string | undefined; email: string; userId: string | null; env: "sandbox" | "live" }) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const ids = [...new Set(args.lines.map((l) => l.productId))];
-  const { data: rows, error } = await supabaseAdmin.from("products").select("id,name,price,promo_price,category_id").in("id", ids).eq("status", "published");
+  const { data: rows, error } = await supabaseAdmin.from("products").select("id,name,price,promo_price,category_id,is_adult").in("id", ids).eq("status", "published");
   if (error) throw new Error(error.message);
-  const products: PricedProduct[] = (rows ?? []).map((p) => ({ id: p.id, name: p.name, price: Number(p.price), promoPrice: p.promo_price == null ? null : Number(p.promo_price), categoryId: p.category_id }));
+  const products: PricedProduct[] = (rows ?? []).map((p) => ({ id: p.id, name: p.name, price: Number(p.price), promoPrice: p.promo_price == null ? null : Number(p.promo_price), categoryId: p.category_id, isAdult: p.is_adult }));
   let totals = calculateTotals({ lines: args.lines, products });
 
   const requestedBumpIds = [...new Set([...(args.bumpProductIds ?? []), ...(args.bumpProductId ? [args.bumpProductId] : [])])].slice(0, 3);
@@ -24,7 +24,7 @@ export async function createPendingOrder(args: { lines: CheckoutLine[]; bumpProd
     const eligible = (bumps ?? []).filter((b) =>
       Boolean(b.file_path) &&
       b.category_id === primaryProduct.categoryId &&
-      (primaryProduct.categoryId ? true : !b.is_adult) &&
+      (primaryProduct.isAdult || !b.is_adult) &&
       !totals.lines.some((line) => line.productId === b.id)
     );
     if (eligible.length !== requestedBumpIds.length) {
