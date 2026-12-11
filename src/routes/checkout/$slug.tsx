@@ -39,10 +39,10 @@ export const Route = createFileRoute("/checkout/$slug")({
 
 function CheckoutPage() {
   const { product, offers } = Route.useLoaderData();
-  return <><StoreHeader/><main className="mx-auto min-h-screen max-w-5xl px-3 py-6 sm:px-6 sm:py-10">
-    <Button asChild variant="link" className="mb-4 px-0"><Link to="/produto/$slug" params={{ slug: product.slug }}><ArrowLeft/>Voltar ao produto</Link></Button>
+  return <><StoreHeader/><main className="mx-auto min-h-screen max-w-5xl px-3 py-4 sm:px-6 sm:py-8">
+    <Button asChild variant="link" className="mb-2 px-0"><Link to="/produto/$slug" params={{ slug: product.slug }}><ArrowLeft/>Voltar ao produto</Link></Button>
     <h1 className="text-2xl font-bold text-foreground">Finalizar compra</h1>
-    <section aria-label="Produto principal da compra" className="my-5 rounded-xl border border-primary/30 bg-primary/5 p-4 sm:p-5">
+    <section aria-label="Produto principal da compra" className="my-3 rounded-xl border border-primary/30 bg-primary/5 p-3 sm:p-4">
       <p className="text-xs font-bold uppercase tracking-wide text-primary">Seu produto principal</p>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-bold text-foreground">{product.name}</h2>
