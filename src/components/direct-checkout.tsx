@@ -52,7 +52,7 @@ export function DirectCheckout({ productId, price, offers = [] }: { productId: s
   return <>
     {paymentsTestMode && <p className="mb-4 rounded-lg bg-secondary p-3 text-sm text-secondary-foreground">Modo de teste: nenhum valor real é cobrado.</p>}
     {error ? <div role="alert" className="py-8 text-center"><p className="text-destructive">{error}</p><Button variant="outline" className="mt-4" onClick={() => setAttempt((value) => value + 1)}><RotateCcw/>Tentar novamente</Button></div>
-      : secret ? <EmbeddedCheckoutProvider key={secret} stripe={getStripe()} options={{ clientSecret: secret, appearance: { variables: { fontSizeBase: "14px", spacingUnit: "3px", borderRadius: "10px" } } }}><EmbeddedCheckout/></EmbeddedCheckoutProvider>
+      : secret ? <EmbeddedCheckoutProvider key={secret} stripe={getStripe()} options={{ clientSecret: secret }}><EmbeddedCheckout/></EmbeddedCheckoutProvider>
       : <div role="status" className="flex min-h-40 items-center justify-center gap-3 text-muted-foreground"><LoaderCircle className="animate-spin motion-reduce:animate-none"/>Abrindo pagamento seguro…</div>}
     {offers.length > 0 && <section aria-label="Ofertas adicionais opcionais" className="mb-5 rounded-xl border border-border bg-secondary/30 p-4">
       <span className="inline-block rounded-full bg-muted px-3 py-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">Opcional · Você escolhe</span>
