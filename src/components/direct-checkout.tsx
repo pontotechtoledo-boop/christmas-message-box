@@ -45,9 +45,11 @@ export function DirectCheckout({ productId, price, offer }: { productId: string;
     {paymentsTestMode && <p className="mb-4 rounded-lg bg-secondary p-3 text-sm text-secondary-foreground">Modo de teste: nenhum valor real é cobrado.</p>}
     {offer && <div className="mb-5 rounded-xl border-2 border-dashed border-primary bg-secondary/40 p-4">
       <span className="inline-block rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary-foreground">Oferta exclusiva · 50% OFF</span>
-      <label className="mt-3 grid cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[auto_auto_minmax(0,1fr)]">
+      <label className="mt-3 grid cursor-pointer grid-cols-[auto_4.5rem_minmax(0,1fr)] items-start gap-3">
         <input type="checkbox" checked={withOffer} onChange={(event) => setWithOffer(event.target.checked)} className="mt-1 size-6 shrink-0 accent-primary"/>
-        {offer.image && <img src={offer.image} alt="" loading="lazy" className="hidden size-16 shrink-0 rounded-lg object-cover sm:block"/>}
+        {offer.image
+          ? <img src={offer.image} alt={offer.name} loading="lazy" className="block size-[4.5rem] shrink-0 rounded-lg bg-white object-contain p-1"/>
+          : <span aria-hidden="true" className="flex size-[4.5rem] shrink-0 items-center justify-center rounded-lg bg-white text-2xl">📚</span>}
         <span className="min-w-0 text-sm text-foreground">
           <strong className="block text-base">Sim, quero adicionar por apenas mais {brl(offerPrice)}</strong>
           <span className="mt-1 block">{offer.name}</span>
