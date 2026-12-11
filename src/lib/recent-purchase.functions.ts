@@ -6,7 +6,7 @@ export type RecentPurchase = { buyerLabel: string; productName: string } | null;
 export const getRecentPurchase = createServerFn({ method: "GET" }).handler(async (): Promise<RecentPurchase> => {
   try {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const since = new Date(Date.now() - 21 * 24 * 60 * 60 * 1000).toISOString();
+    const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
     const { data, error } = await supabaseAdmin
       .from("orders")
       .select("customer_name,created_at,order_items(product_name)")

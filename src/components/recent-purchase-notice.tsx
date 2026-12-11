@@ -1,22 +1,108 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { getRecentPurchase, type RecentPurchase } from "@/lib/recent-purchase.functions";
 
 export function RecentPurchaseNotice() {
   const load = useServerFn(getRecentPurchase);
-  const [purchase, setPurchase] = useState<RecentPurchase>(null);
-  const [dismissed, setDismissed] = useState(false);
+  const [hasRecentPurchase, setHasRecentPurchase] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const audioUnlockedRef = useRef(false);
 
   useEffect(() => {
     let active = true;
-    void load().then((result) => { if (active) setPurchase(result); }).catch(() => {});
-    return () => { active = false; };
+    let showTimer: ReturnType<typeof setTimeout> | undefined;
+    let hideTimer: ReturnType<typeof setTimeout> | undefined;
+    let nextTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const unlockAudio = () => {
+      if (audioUnlockedRef.current) return;
+      try {
+        const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+        if (!AudioContextClass) return;
+        const context = new AudioContextClass();
+        audioContextRef.current = context;
+        void context.resume();
+        audioUnlockedRef.current = true;
+      } catch {
+        // Sound is optional; the notice still works if audio is unavailable.
+      }
+    };
+
+    const playChime = () => {
+      const context = audioContextRef.current;
+      if (!audioUnlockedRef.current || !context || context.state !== "running") return;
+      try {
+        const now = context.currentTime;
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(880, now);
+        oscillator.frequency.setValueAtTime(1174.66, now + 0.09);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.075, now + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+        oscillator.start(now);
+        oscillator.stop(now + 0.34);
+      } catch {
+        // Ignore browser audio errors.
+      }
+    };
+
+    const scheduleNext = () => {
+      nextTimer = setTimeout(() => {
+        if (!active) return;
+        setVisible(true);
+        playChime();
+        hideTimer = setTimeout(() => {
+          if (!active) return;
+          setVisible(false);
+          scheduleNext();
+        }, 5200);
+      }, 10000);
+    };
+
+    const onFirstInteraction = () => unlockAudio();
+    window.addEventListener("pointerdown", onFirstInteraction, { once: true });
+    window.addEventListener("keydown", onFirstInteraction, { once: true });
+
+    void load().then((result) => {
+      if (!active || !result) return;
+      setHasRecentPurchase(true);
+      showTimer = setTimeout(() => {
+        if (!active) return;
+        setVisible(true);
+        playChime();
+        hideTimer = setTimeout(() => {
+          if (!active) return;
+          setVisible(false);
+          scheduleNext();
+        }, 5200);
+      }, 4500);
+    }).catch(() => {});
+
+    return () => {
+      active = false;
+      if (showTimer) clearTimeout(showTimer);
+      if (hideTimer) clearTimeout(hideTimer);
+      if (nextTimer) clearTimeout(nextTimer);
+      window.removeEventListener("pointerdown", onFirstInteraction);
+      window.removeEventListener("keydown", onFirstInteraction);
+      void audioContextRef.current?.close();
+    };
   }, [load]);
 
-  if (!purchase || dismissed) return null;
-  return <aside aria-live="polite" className="fixed left-3 right-3 top-20 z-30 mx-auto flex max-w-sm items-start gap-3 rounded-xl border border-[#f0dca1] bg-white/95 p-3 shadow-lg backdrop-blur sm:left-5 sm:right-auto">
-    <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#ffe0eb] text-lg">🛍️</span>
-    <p className="min-w-0 flex-1 text-xs leading-5 text-[#514958]"><strong className="font-bold text-[#34213a]">{purchase.buyerLabel} comprou</strong> {purchase.productName}.</p>
-    <button type="button" onClick={() => setDismissed(true)} aria-label="Fechar aviso de compra" className="shrink-0 text-sm text-slate-400 hover:text-slate-700">×</button>
-  </aside>;
+  if (!hasRecentPurchase || !visible) return null;
+  return (
+    <aside
+      aria-live="polite"
+      aria-label="Notificação de compra recente"
+      className="fixed bottom-5 left-3 z-30 flex w-[calc(100vw-24px)] max-w-[340px] items-center gap-3 rounded-xl border border-[#f0dca1] bg-white/95 p-3 shadow-lg backdrop-blur animate-in fade-in slide-in-from-bottom-2 duration-300 sm:bottom-6 sm:left-5"
+    >
+      <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#ffe0eb] text-lg">🛍️</span>
+      <p className="min-w-0 flex-1 text-sm font-semibold leading-5 text-[#34213a]">Uma pessoa acabou de comprar.</p>
+    </aside>
+  );
 }
