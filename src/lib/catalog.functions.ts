@@ -45,7 +45,7 @@ export const getCatalog = createServerFn({ method: "GET" }).handler(async (): Pr
       const crossedOutPrice = storedPromoPrice != null && storedPromoPrice > 0 && storedPromoPrice !== storedPrice
         ? Math.max(storedPrice, storedPromoPrice)
         : undefined;
-      const displayName = p.slug === "pacotao-educativo-7-materiais-digitais-233-paginas"
+      const displayName = p.slug.toLowerCase().includes("pacotao") && p.slug.toLowerCase().includes("educativo")
         ? "Pacotão Educativo – 7 Materiais Digitais com 233 Páginas"
         : p.name;
       return {
