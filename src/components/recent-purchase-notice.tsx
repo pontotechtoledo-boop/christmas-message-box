@@ -99,7 +99,7 @@ export function RecentPurchaseNotice() {
     <aside
       aria-live="polite"
       aria-label="Notificação de compra recente"
-      className="fixed bottom-5 left-3 z-30 flex max-w-[min( calc(100vw-24px), 340px)] items-center gap-3 rounded-xl border border-[#f0dca1] bg-white/95 p-3 shadow-lg backdrop-blur animate-in fade-in slide-in-from-bottom-2 duration-300 sm:bottom-6 sm:left-5"
+      className="fixed bottom-5 left-3 z-30 flex w-[calc(100vw-24px)] max-w-[340px] items-center gap-3 rounded-xl border border-[#f0dca1] bg-white/95 p-3 shadow-lg backdrop-blur animate-in fade-in slide-in-from-bottom-2 duration-300 sm:bottom-6 sm:left-5"
     >
       <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#ffe0eb] text-lg">🛍️</span>
       <p className="min-w-0 flex-1 text-sm font-semibold leading-5 text-[#34213a]">Uma pessoa acabou de comprar.</p>
