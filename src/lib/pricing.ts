@@ -1,5 +1,5 @@
 // Pure pricing rules shared by server checkout and tests. Never trust client prices.
-export type PricedProduct = { id: string; name: string; price: number; promoPrice: number | null; categoryId: string | null };
+export type PricedProduct = { id: string; name: string; price: number; promoPrice: number | null; categoryId: string | null; isAdult?: boolean };
 export type CartLine = { productId: string; quantity: number };
 export type Coupon = {
   id: string; code: string; discountType: "percent" | "fixed"; discountValue: number; minimumOrder: number;
