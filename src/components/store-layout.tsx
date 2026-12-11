@@ -3,6 +3,7 @@ import { ArrowUpRight, MessageCircle, ShoppingCart, Sparkles, UserRound, Menu, X
 import { useEffect, useState } from "react";
 import { getCartCount, readCart } from "@/lib/cart";
 import { catalogCategories, slugify, storeName } from "@/data/products";
+import { RecentPurchaseNotice } from "@/components/recent-purchase-notice";
 
 export function StoreHeader() {
   const [cartCount, setCartCount] = useState(0);
@@ -14,7 +15,7 @@ export function StoreHeader() {
     window.addEventListener("storage", refresh);
     return () => { window.removeEventListener("store-cart-updated", refresh); window.removeEventListener("storage", refresh); };
   }, []);
-  return <header className="sticky top-0 z-40 border-b border-white bg-[#fff0ad] shadow-sm">
+  return <><header className="sticky top-0 z-40 border-b border-white bg-[#fff0ad] shadow-sm">
     <style>{`@media (max-width: 767px) { html, body { max-width: 100%; overflow-x: hidden; } body { -webkit-text-size-adjust: 100%; } } @media (max-width: 767px) { .mobile-menu-panel { animation: mobile-menu-in .18s ease-out both; } @keyframes mobile-menu-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } } }`}</style>
     <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
       <a href="/" className="group flex min-w-0 items-center gap-2.5 sm:gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#d92f78] text-white shadow-md shadow-[#d92f78]/15 sm:h-10 sm:w-10 sm:rounded-2xl"><Sparkles size={18}/></span><span className="min-w-0"><span className="block truncate text-lg font-black leading-none tracking-tight text-[#34213a] sm:text-xl">{storeName}</span><span className="mt-1 block text-[8px] font-extrabold uppercase tracking-[.16em] text-[#a94d72] sm:text-[9px] sm:tracking-[.2em]">ideias que surpreendem</span></span></a>
@@ -41,7 +42,7 @@ export function StoreHeader() {
       </details>
       <a href="https://wa.me/5545988018222" target="_blank" rel="noreferrer" className="mt-1 flex items-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-[#26834c]"><MessageCircle size={16}/> Suporte pelo WhatsApp</a>
     </div></nav>}
-  </header>;
+  </header><RecentPurchaseNotice/></>;
 }
 
 export function StoreFooter() {
