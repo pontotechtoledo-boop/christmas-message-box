@@ -61,7 +61,7 @@ export function RecentPurchaseNotice() {
           setVisible(false);
           scheduleNext();
         }, 5200);
-      }, 30000 + Math.floor(Math.random() * 12001));
+      }, 10000);
     };
 
     const onFirstInteraction = () => unlockAudio();
