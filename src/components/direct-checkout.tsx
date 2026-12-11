@@ -51,10 +51,10 @@ export function DirectCheckout({ productId, price, offers = [] }: { productId: s
   if (!paymentsConfigured) return <p role="alert" className="text-destructive">Pagamentos ainda não estão liberados nesta versão.</p>;
   return <>
     {paymentsTestMode && <p className="mb-4 rounded-lg bg-secondary p-3 text-sm text-secondary-foreground">Modo de teste: nenhum valor real é cobrado.</p>}
-    {offers.length > 0 && <section className="mb-5 rounded-xl border-2 border-dashed border-primary bg-secondary/40 p-4">
-      <span className="inline-block rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary-foreground">Ofertas relacionadas · Até 50% OFF</span>
-      <h2 className="mt-3 text-lg font-bold text-foreground">🎁 Aproveite para adicionar mais materiais!</h2>
-      <p className="mt-1 text-sm text-muted-foreground">Selecionamos até 3 produtos da mesma categoria. Cada item escolhido ganha 50% de desconto nesta compra.</p>
+    {offers.length > 0 && <section aria-label="Ofertas adicionais opcionais" className="mb-5 rounded-xl border border-border bg-secondary/30 p-4">
+      <span className="inline-block rounded-full bg-muted px-3 py-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">Opcional · Você escolhe</span>
+      <h2 className="mt-3 text-lg font-bold text-foreground">🎁 Quer adicionar mais algum material?</h2>
+      <p className="mt-1 text-sm text-muted-foreground">Estas ofertas são totalmente opcionais. Seu produto principal já está selecionado; marque somente os materiais extras que desejar e aproveite 50% de desconto em cada um.</p>
       <div className="mt-4 space-y-3">
         {offers.map((offer) => {
           const checked = selectedOfferIds.includes(offer.id);
