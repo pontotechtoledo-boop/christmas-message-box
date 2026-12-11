@@ -42,8 +42,14 @@ function CheckoutPage() {
   return <><StoreHeader/><main className="mx-auto min-h-screen max-w-5xl px-3 py-6 sm:px-6 sm:py-10">
     <Button asChild variant="link" className="mb-4 px-0"><Link to="/produto/$slug" params={{ slug: product.slug }}><ArrowLeft/>Voltar ao produto</Link></Button>
     <h1 className="text-2xl font-bold text-foreground">Finalizar compra</h1>
-    <p className="mt-2 text-sm text-muted-foreground">{product.name}</p>
-    <div className="my-5 flex flex-wrap items-center justify-between gap-3 border-y border-border py-4"><strong className="text-xl text-foreground">{product.price.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</strong><span className="flex items-center gap-2 text-xs text-muted-foreground"><ShieldCheck size={16}/>Pagamento seguro · Sem cadastro obrigatório</span></div>
+    <section aria-label="Produto principal da compra" className="my-5 rounded-xl border border-primary/30 bg-primary/5 p-4 sm:p-5">
+      <p className="text-xs font-bold uppercase tracking-wide text-primary">Seu produto principal</p>
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-lg font-bold text-foreground">{product.name}</h2>
+        <strong className="text-2xl font-extrabold text-foreground">{product.price.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</strong>
+      </div>
+      <span className="mt-3 flex items-center gap-2 text-xs text-muted-foreground"><ShieldCheck size={16}/>Pagamento seguro · Sem cadastro obrigatório</span>
+    </section>
     <DirectCheckout key={product.id} productId={product.id} price={product.price} offers={offers.map((item) => ({ id: item.id, name: item.name, price: item.price, image: item.image }))}/>
   </main><StoreFooter/></>;
 }
