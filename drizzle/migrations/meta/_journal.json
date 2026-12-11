@@ -29,6 +29,13 @@
       "when": 1795918433014,
       "tag": "0003_grant_first_admin",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796952407844,
+      "tag": "0004_correct_pacotao_educativo_prices",
+      "breakpoints": true
     }
   ]
 }

@@ -2,6 +2,8 @@ import { z } from "zod";
 
 export const checkoutInput = z.object({
   lines: z.array(z.object({ productId: z.string().uuid(), quantity: z.number().int().min(1).max(20) })).min(1).max(50),
+  bumpProductIds: z.array(z.string().uuid()).max(3).refine((ids) => new Set(ids).size === ids.length, "Produtos adicionais duplicados.").optional(),
+  // Legacy single-offer input remains accepted during rollout; new clients send bumpProductIds.
   bumpProductId: z.string().uuid().optional(),
   email: z.string().trim().email().max(200).optional(),
   returnUrl: z.string().url().max(500),

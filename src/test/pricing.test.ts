@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyOrderBump, calculateTotals, filterSafeRecommendations, type Coupon } from "@/lib/pricing";
+import { applyOrderBump, applyOrderBumps, calculateTotals, filterSafeRecommendations, type Coupon } from "@/lib/pricing";
 
 const A = { id: "a", name: "A", price: 10, promoPrice: null, categoryId: "c1" };
 const B = { id: "b", name: "B", price: 15, promoPrice: null, categoryId: "c2" };
@@ -56,5 +56,18 @@ describe("oferta extra no pagamento (order bump)", () => {
   it("não dá o desconto de novo em produto que já está na compra", () => {
     const base = calculateTotals({ lines: [{ productId: "a", quantity: 1 }], products: [A] });
     expect(applyOrderBump(base, A).total).toBe(10);
+  });
+  it("permite adicionar até três produtos relacionados com 50% de desconto cada", () => {
+    const base = calculateTotals({ lines: [{ productId: "a", quantity: 1 }], products: [A] });
+    const extras = [
+      { id: "x", name: "Extra X", price: 20, promoPrice: null, categoryId: "c1" },
+      { id: "y", name: "Extra Y", price: 8, promoPrice: null, categoryId: "c1" },
+      { id: "z", name: "Extra Z", price: 12, promoPrice: null, categoryId: "c1" },
+      { id: "w", name: "Extra W", price: 30, promoPrice: null, categoryId: "c1" },
+    ];
+    const r = applyOrderBumps(base, extras);
+    expect(r.lines).toHaveLength(4);
+    expect(r.total).toBe(30);
+    expect(r.lines.map((line) => line.unitPrice)).toEqual([10, 10, 4, 6]);
   });
 });

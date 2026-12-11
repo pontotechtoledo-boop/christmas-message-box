@@ -1,5 +1,5 @@
 // Pure pricing rules shared by server checkout and tests. Never trust client prices.
-export type PricedProduct = { id: string; name: string; price: number; promoPrice: number | null; categoryId: string | null };
+export type PricedProduct = { id: string; name: string; price: number; promoPrice: number | null; categoryId: string | null; isAdult?: boolean };
 export type CartLine = { productId: string; quantity: number };
 export type Coupon = {
   id: string; code: string; discountType: "percent" | "fixed"; discountValue: number; minimumOrder: number;
@@ -103,6 +103,11 @@ export function applyOrderBump(totals: Totals, bump: PricedProduct): Totals {
     discountTotal: round(discounts.reduce((s, d) => s + d.amount, 0)),
     total: round(totals.total + charged),
   };
+}
+
+// Adds up to three optional products at 50% off each. Server validation decides eligibility.
+export function applyOrderBumps(totals: Totals, bumps: PricedProduct[]): Totals {
+  return bumps.slice(0, 3).reduce((current, bump) => applyOrderBump(current, bump), totals);
 }
 
 // +18 products are never shown on kids/educational contexts
