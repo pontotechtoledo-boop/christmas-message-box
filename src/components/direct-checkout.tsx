@@ -11,12 +11,13 @@ import { bumpPrice } from "@/lib/pricing";
 export type CheckoutOffer = { id: string; name: string; price: number; image?: string | undefined };
 const brl = (value: number) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
-export function DirectCheckout({ productId, price, offers = [] }: { productId: string; price: number; offers?: CheckoutOffer[] }) {
+export function DirectCheckout({ productId, price, mathGift, offers = [] }: { productId: string; price: number; mathGift?: { id: string; name: string } | undefined; offers?: CheckoutOffer[] }) {
   const start = useServerFn(createCheckout);
   const [secret, setSecret] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [selectedOfferIds, setSelectedOfferIds] = useState<string[]>([]);
+  const [includeMathGift, setIncludeMathGift] = useState(false);
   const tracked = useRef(false);
   const selectedOffers = useMemo(() => offers.filter((offer) => selectedOfferIds.includes(offer.id)), [offers, selectedOfferIds]);
   const addOnTotal = selectedOffers.reduce((sum, offer) => sum + bumpPrice(offer.price), 0);
@@ -34,7 +35,7 @@ export function DirectCheckout({ productId, price, offers = [] }: { productId: s
       void trackMeta("InitiateCheckout", { content_ids: [productId], num_items: 1, value: price, currency: "BRL" });
     }
     const bumpProductIds = selectedKey ? selectedKey.split(",") : [];
-    void start({ data: { lines: [{ productId, quantity: 1 }], ...(bumpProductIds.length ? { bumpProductIds } : {}), returnUrl: `${window.location.origin}/checkout/retorno?session_id={CHECKOUT_SESSION_ID}`, environment: getStripeEnvironment() } })
+    void start({ data: { lines: [{ productId, quantity: 1 }], ...(bumpProductIds.length ? { bumpProductIds } : {}), ...(includeMathGift && mathGift ? { includeMathGift: true } : {}), returnUrl: `${window.location.origin}/checkout/retorno?session_id={CHECKOUT_SESSION_ID}`, environment: getStripeEnvironment() } })
       .then((result) => {
         if (!active) return;
         if ("error" in result) setError(result.error);
@@ -42,7 +43,7 @@ export function DirectCheckout({ productId, price, offers = [] }: { productId: s
         else setError("Não foi possível abrir o pagamento. Tente novamente.");
       }).catch((err: unknown) => { if (active) setError(err instanceof Error ? err.message : "Não foi possível abrir o pagamento."); });
     return () => { active = false; };
-  }, [start, productId, price, attempt, selectedKey]);
+  }, [start, productId, price, attempt, selectedKey, includeMathGift, mathGift?.id]);
 
   const toggleOffer = (id: string) => {
     setSelectedOfferIds((current) => current.includes(id)
@@ -52,6 +53,12 @@ export function DirectCheckout({ productId, price, offers = [] }: { productId: s
 
   if (!paymentsConfigured) return <p role="alert" className="text-destructive">Pagamentos ainda não estão liberados nesta versão.</p>;
   return <>
+    {mathGift && <section className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-foreground">
+      <label className="flex cursor-pointer items-start gap-3">
+        <input type="checkbox" checked={includeMathGift} onChange={(event) => setIncludeMathGift(event.target.checked)} className="mt-1 size-5 shrink-0 accent-emerald-600"/>
+        <span className="min-w-0"><strong className="block text-sm">🎁 Ganhe um Kit de Matemática grátis!</strong><span className="mt-1 block text-xs leading-5 text-muted-foreground">{mathGift.name} — selecione para receber este material junto com sua compra, sem pagar nada a mais.</span></span>
+      </label>
+    </section>}
     {paymentsTestMode && <p className="mb-4 rounded-lg bg-secondary p-3 text-sm text-secondary-foreground">Modo de teste: nenhum valor real é cobrado.</p>}
     {error ? <div role="alert" className="py-8 text-center"><p className="text-destructive">{error}</p><Button variant="outline" className="mt-4" onClick={() => setAttempt((value) => value + 1)}><RotateCcw/>Tentar novamente</Button></div>
       : secret ? <EmbeddedCheckoutProvider key={secret} stripe={getStripe()} options={{ clientSecret: secret }}><EmbeddedCheckout/></EmbeddedCheckoutProvider>
