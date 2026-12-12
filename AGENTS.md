@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture
+- Product pages render the catalog's persisted video_url with native, inline video controls; demonstration videos use CDN asset pointers while paid ZIPs remain private. Why: customers can inspect materials without exposing paid downloads or duplicating products.
 - Public catalog reads go through `getCatalog` (src/lib/catalog.functions.ts) with a publishable-key client; pages never use static product lists. Why: admin edits must show up in the store.
 - Admin panel (/admin) writes directly via the browser client; RLS `has_role(admin)` is the real gate. Why: no duplicated server permission logic.
 - Product deletion uses a confirmed browser-client action; products referenced by orders are deactivated instead of deleted. Why: preserve previous customers’ download access and order history.

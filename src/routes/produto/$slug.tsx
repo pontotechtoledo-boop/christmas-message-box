@@ -42,7 +42,7 @@ function ProductPage() {
   return <><StoreHeader/><main className="mx-auto min-h-screen max-w-[1160px] px-4 pb-24 pt-6 sm:pt-12 lg:pb-12">
     <div className="mb-6 flex flex-wrap items-center gap-1.5 text-[10px] sm:mb-8 sm:gap-2 sm:text-[11px] text-slate-400"><a href="/">Início</a><ChevronRight size={12}/><a href="/produtos">Produtos</a><ChevronRight size={12}/><span className="text-slate-600">{product.name}</span></div>
     <div className="grid gap-9 lg:grid-cols-2 lg:gap-14">
-      <div className="overflow-hidden rounded-2xl bg-[#fff6dc]"><img src={product.image || produtoImage} alt={product.name} className="aspect-square w-full object-contain p-3 sm:p-6"/></div>
+      <div className="self-start overflow-hidden rounded-lg bg-muted">{product.video ? <video key={product.video} src={product.video} poster={product.image || produtoImage} controls playsInline preload="metadata" aria-label={`Vídeo de ${product.name}`} className="aspect-[9/16] max-h-[520px] w-full object-contain"/> : <img src={product.image || produtoImage} alt={product.name} className="aspect-square w-full object-contain p-3 sm:p-6"/>}</div>
       <div className="flex flex-col">
         <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#c72570]"><a href={`/categoria/${product.categorySlug}`} className="hover:underline">{product.category}</a> · Material digital</p>
         <h1 className="mt-3 font-sans text-3xl font-bold leading-tight text-[#34213a] sm:text-4xl">{product.name}</h1>

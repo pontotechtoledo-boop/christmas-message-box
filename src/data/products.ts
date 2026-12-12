@@ -10,6 +10,7 @@ export type StoreProduct = {
   status: "published" | "draft";
   featured?: boolean;
   image?: string | undefined;
+  video?: string | undefined;
   publishedAt?: string | undefined;
   popularity?: number;
   isNew?: boolean;
