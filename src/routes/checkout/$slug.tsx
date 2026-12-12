@@ -42,6 +42,7 @@ function CheckoutPage() {
   return <><StoreHeader/><main className="mx-auto min-h-screen max-w-5xl px-3 py-4 sm:px-6 sm:py-8">
     <Button asChild variant="link" className="mb-2 px-0"><Link to="/produto/$slug" params={{ slug: product.slug }}><ArrowLeft/>Voltar ao produto</Link></Button>
     <h1 className="text-2xl font-bold text-foreground">Finalizar compra</h1>
+    <div className="my-3 overflow-hidden rounded-2xl border border-[#ead5e4] shadow-sm"><img src="/checkout-banner.svg" alt="Lírio Doce: acesso imediato, garantia de 7 dias, pagamento seguro e suporte pelo WhatsApp" className="block h-auto w-full" /></div>
     <section aria-label="Produto principal da compra" className="my-3 rounded-xl border border-primary/30 bg-primary/5 p-3 sm:p-4">
       <p className="text-xs font-bold uppercase tracking-wide text-primary">Seu produto principal</p>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
