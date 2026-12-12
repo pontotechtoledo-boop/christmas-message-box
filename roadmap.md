@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Pacotão Educativo: ZIP de entrega conferido com apenas 7 PDFs, sem imagens de anúncio; preço normal R$ 39,90 e promocional R$ 8,90 corrigidos
 - [x] Caixa de Mensagens Natal Cristão retirada da loja (desativada por ter pedidos vinculados); exclusão com confirmação adicionada ao painel e conferida
 - [x] Banco, regras de acesso, preços no servidor
 - [x] Loja lendo do banco
