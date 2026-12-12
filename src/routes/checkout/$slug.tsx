@@ -11,6 +11,9 @@ export const Route = createFileRoute("/checkout/$slug")({
     const { products } = await getCatalog();
     const product = products.find((item) => item.slug === params.slug);
     if (!product) throw notFound();
+    const mathGift = product.slug.toLowerCase().includes("matematica")
+      ? null
+      : products.find((item) => item.slug.toLowerCase().includes("matematica") && item.name.toLowerCase().includes("kit") && item.hasFile) ?? null;
 
     // Checkout offers are restricted to deliverable products in the exact same category.
     // Adult products are never suggested alongside non-adult products.
@@ -24,7 +27,7 @@ export const Route = createFileRoute("/checkout/$slug")({
       .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
       .slice(0, 3);
 
-    return { product, offers };
+    return { product, offers, mathGift };
   },
   head: ({ loaderData }) => ({ meta: [
     { title: `Comprar ${loaderData?.product.name ?? "material digital"} | ${storeName}` },
@@ -44,7 +47,7 @@ export const Route = createFileRoute("/checkout/$slug")({
 });
 
 function CheckoutPage() {
-  const { product, offers } = Route.useLoaderData();
+  const { product, offers, mathGift } = Route.useLoaderData();
   return <><StoreHeader/><main className="mx-auto min-h-screen max-w-5xl px-3 py-4 sm:px-6 sm:py-8">
     <Button asChild variant="link" className="mb-2 px-0"><Link to="/produto/$slug" params={{ slug: product.slug }}><ArrowLeft/>Voltar ao produto</Link></Button>
     <h1 className="text-2xl font-bold text-foreground">Finalizar compra</h1>
@@ -53,6 +56,6 @@ function CheckoutPage() {
       <div className="flex flex-col items-center gap-1 text-center"><span className="flex size-9 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"><ShieldCheck size={19}/></span><strong className="text-[11px] leading-tight text-foreground sm:text-xs">Garantia de 7 dias</strong><span className="text-[10px] leading-tight text-muted-foreground">Compra protegida</span></div>
       <a href="https://wa.me/5545988018222?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20uma%20compra%20na%20L%C3%ADrio%20Doce." target="_blank" rel="noreferrer" className="flex flex-col items-center gap-1 rounded-lg text-center transition hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"><span className="flex size-9 items-center justify-center rounded-full bg-green-100 text-green-700"><span aria-hidden="true">💬</span></span><strong className="text-[11px] leading-tight text-foreground sm:text-xs">Suporte WhatsApp</strong><span className="text-[10px] leading-tight text-green-700 underline">Fale conosco</span></a>
     </section>
-    <DirectCheckout key={product.id} productId={product.id} price={product.price} offers={offers.map((item) => ({ id: item.id, name: item.name, price: item.price, image: item.image }))}/>
+    <DirectCheckout key={product.id} productId={product.id} price={product.price} mathGift={mathGift ? { id: mathGift.id, name: mathGift.name } : undefined} offers={offers.map((item) => ({ id: item.id, name: item.name, price: item.price, image: item.image }))}/>
   </main><StoreFooter/></>;
 }
