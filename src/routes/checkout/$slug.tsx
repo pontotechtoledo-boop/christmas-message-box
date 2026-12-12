@@ -20,6 +20,7 @@ export const Route = createFileRoute("/checkout/$slug")({
     const offers = products
       .filter((item) =>
         item.id !== product.id &&
+        !(item.slug.toLowerCase().includes("matematica") && item.name.toLowerCase().includes("kit")) &&
         item.hasFile &&
         item.category === product.category &&
         (product.isAdult || !item.isAdult)
