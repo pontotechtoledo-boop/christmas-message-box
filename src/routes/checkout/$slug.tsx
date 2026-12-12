@@ -34,8 +34,11 @@ export const Route = createFileRoute("/checkout/$slug")({
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ], links: [
-    { rel: "preconnect", href: "https://js.stripe.com" },
-    { rel: "preconnect", href: "https://api.stripe.com" },
+    { rel: "preconnect", href: "https://js.stripe.com", crossOrigin: "anonymous" },
+    { rel: "preconnect", href: "https://api.stripe.com", crossOrigin: "anonymous" },
+    { rel: "preconnect", href: "https://m.stripe.network", crossOrigin: "anonymous" },
+    { rel: "dns-prefetch", href: "https://js.stripe.com" },
+    { rel: "preload", as: "script", href: "https://js.stripe.com/v3", crossOrigin: "anonymous" },
   ] }),
   component: CheckoutPage,
 });
