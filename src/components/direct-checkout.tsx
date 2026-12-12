@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { EmbeddedCheckout, EmbeddedCheckoutProvider } from "@stripe/react-stripe-js";
-import { LoaderCircle, RotateCcw, Check } from "lucide-react";
+import { RotateCcw, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { createCheckout } from "@/lib/checkout.functions";
 import { getStripe, getStripeEnvironment, paymentsConfigured, paymentsTestMode } from "@/lib/stripe";
@@ -27,6 +27,8 @@ export function DirectCheckout({ productId, price, offers = [] }: { productId: s
     let active = true;
     setError(null);
     setSecret(null);
+    // Start downloading Stripe.js while the server creates the Checkout Session.
+    void getStripe().catch(() => undefined);
     if (!tracked.current) {
       tracked.current = true;
       void trackMeta("InitiateCheckout", { content_ids: [productId], num_items: 1, value: price, currency: "BRL" });
@@ -53,7 +55,15 @@ export function DirectCheckout({ productId, price, offers = [] }: { productId: s
     {paymentsTestMode && <p className="mb-4 rounded-lg bg-secondary p-3 text-sm text-secondary-foreground">Modo de teste: nenhum valor real é cobrado.</p>}
     {error ? <div role="alert" className="py-8 text-center"><p className="text-destructive">{error}</p><Button variant="outline" className="mt-4" onClick={() => setAttempt((value) => value + 1)}><RotateCcw/>Tentar novamente</Button></div>
       : secret ? <EmbeddedCheckoutProvider key={secret} stripe={getStripe()} options={{ clientSecret: secret }}><EmbeddedCheckout/></EmbeddedCheckoutProvider>
-      : <div role="status" className="flex min-h-40 items-center justify-center gap-3 text-muted-foreground"><LoaderCircle className="animate-spin motion-reduce:animate-none"/>Abrindo pagamento seguro…</div>}
+      : <div role="status" aria-label="Preparando pagamento seguro" className="min-h-[300px] animate-pulse rounded-xl border border-border bg-card p-4 sm:min-h-[340px]">
+        <div className="mb-5 h-11 rounded-lg bg-muted"/>
+        <div className="mb-5 h-px bg-border"/>
+        <div className="mb-2 h-4 w-24 rounded bg-muted"/>
+        <div className="mb-5 h-12 rounded-lg bg-muted"/>
+        <div className="mb-3 h-5 w-44 rounded bg-muted"/>
+        <div className="space-y-2"><div className="h-14 rounded-lg bg-muted"/><div className="h-14 rounded-lg bg-muted"/><div className="h-14 rounded-lg bg-muted"/></div>
+        <p className="mt-5 text-center text-xs font-medium text-muted-foreground">Preparando seu pagamento seguro…</p>
+      </div>}
     {offers.length > 0 && <section aria-label="Ofertas adicionais opcionais" className="mb-5 rounded-xl border border-border bg-secondary/30 p-4">
       <span className="inline-block rounded-full bg-muted px-3 py-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">Opcional · Você escolhe</span>
       <h2 className="mt-3 text-lg font-bold text-foreground">🎁 Quer adicionar mais algum material?</h2>
