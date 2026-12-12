@@ -5,6 +5,7 @@ export const checkoutInput = z.object({
   bumpProductIds: z.array(z.string().uuid()).max(3).refine((ids) => new Set(ids).size === ids.length, "Produtos adicionais duplicados.").optional(),
   // Legacy single-offer input remains accepted during rollout; new clients send bumpProductIds.
   bumpProductId: z.string().uuid().optional(),
+  includeMathGift: z.boolean().optional(),
   email: z.string().trim().email().max(200).optional(),
   returnUrl: z.string().url().max(500),
   environment: z.enum(["sandbox", "live"]),
