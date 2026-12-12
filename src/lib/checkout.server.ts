@@ -29,12 +29,13 @@ export async function createPendingOrder(args: { lines: CheckoutLine[]; bumpProd
     if (!primaryProduct?.categoryId) throw new Error("Não há ofertas relacionadas disponíveis para este produto.");
     const { data: bumps, error: bumpError } = await supabaseAdmin
       .from("products")
-      .select("id,name,price,promo_price,category_id,file_path,is_adult")
+      .select("id,name,slug,price,promo_price,category_id,file_path,is_adult")
       .in("id", requestedBumpIds)
       .eq("status", "published");
     if (bumpError) throw new Error(bumpError.message);
     const eligible = (bumps ?? []).filter((b) =>
       Boolean(b.file_path) &&
+      !(String(b.slug ?? "").toLowerCase().includes("matematica") && String(b.name ?? "").toLowerCase().includes("kit")) &&
       b.category_id === primaryProduct.categoryId &&
       (primaryProduct.isAdult || !b.is_adult) &&
       !totals.lines.some((line) => line.productId === b.id)
