@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Nome do Pacotão em maiúsculas; aviso imediato ao entrar e repetição a cada 25 segundos
 - [x] Pacotão: vídeo reproduzido no celular e computador, ZIP privado conferido com 7 PDFs e compra direta aberta (sem nova cobrança)
 - [x] Pacotão Educativo: ZIP de entrega conferido com apenas 7 PDFs, sem imagens de anúncio; preço normal R$ 39,90 e promocional R$ 8,90 corrigidos
 - [x] Caixa de Mensagens Natal Cristão retirada da loja (desativada por ter pedidos vinculados); exclusão com confirmação adicionada ao painel e conferida

@@ -46,7 +46,7 @@ export const getCatalog = createServerFn({ method: "GET" }).handler(async (): Pr
         ? Math.max(storedPrice, storedPromoPrice)
         : undefined;
       const displayName = p.slug.toLowerCase().includes("pacotao") && p.slug.toLowerCase().includes("educativo")
-        ? "Pacotão Educativo – 7 Materiais Digitais com 233 Páginas"
+        ? "PACOTÃO EDUCATIVO – 7 MATERIAIS DIGITAIS COM 233 PÁGINAS"
         : p.name;
       return {
         id: p.id, slug: p.slug, name: displayName, category: cat?.name ?? "", categorySlug: cat?.slug ?? "",

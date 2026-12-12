@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { getRecentPurchase } from "@/lib/recent-purchase.functions";
 
+const NOTICE_DURATION_MS = 5200;
+const NOTICE_INTERVAL_MS = 25000;
+
 export function RecentPurchaseNotice() {
   const load = useServerFn(getRecentPurchase);
   const [hasRecentPurchase, setHasRecentPurchase] = useState(false);
@@ -12,7 +15,6 @@ export function RecentPurchaseNotice() {
 
   useEffect(() => {
     let active = true;
-    let showTimer: ReturnType<typeof setTimeout> | undefined;
     let hideTimer: ReturnType<typeof setTimeout> | undefined;
     let nextTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -62,8 +64,8 @@ export function RecentPurchaseNotice() {
           if (!active) return;
           setVisible(false);
           scheduleNext();
-        }, 5200);
-      }, 10000);
+        }, NOTICE_DURATION_MS);
+      }, NOTICE_INTERVAL_MS - NOTICE_DURATION_MS);
     };
 
     const onFirstInteraction = () => unlockAudio();
@@ -73,21 +75,17 @@ export function RecentPurchaseNotice() {
     void load().then((result) => {
       if (!active || !result) return;
       setHasRecentPurchase(true);
-      showTimer = setTimeout(() => {
+      setVisible(true);
+      playChime();
+      hideTimer = setTimeout(() => {
         if (!active) return;
-        setVisible(true);
-        playChime();
-        hideTimer = setTimeout(() => {
-          if (!active) return;
-          setVisible(false);
-          scheduleNext();
-        }, 5200);
-      }, 4500);
+        setVisible(false);
+        scheduleNext();
+      }, NOTICE_DURATION_MS);
     }).catch(() => {});
 
     return () => {
       active = false;
-      if (showTimer) clearTimeout(showTimer);
       if (hideTimer) clearTimeout(hideTimer);
       if (nextTimer) clearTimeout(nextTimer);
       window.removeEventListener("pointerdown", onFirstInteraction);
