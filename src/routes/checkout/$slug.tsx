@@ -45,14 +45,6 @@ function CheckoutPage() {
   return <><StoreHeader/><main className="mx-auto min-h-screen max-w-5xl px-3 py-4 sm:px-6 sm:py-8">
     <Button asChild variant="link" className="mb-2 px-0"><Link to="/produto/$slug" params={{ slug: product.slug }}><ArrowLeft/>Voltar ao produto</Link></Button>
     <h1 className="text-2xl font-bold text-foreground">Finalizar compra</h1>
-    <section aria-label="Produto principal da compra" className="my-3 rounded-xl border border-primary/30 bg-primary/5 p-3 sm:p-4">
-      <p className="text-xs font-bold uppercase tracking-wide text-primary">Seu produto principal</p>
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-bold text-foreground">{product.name}</h2>
-        <strong className="text-2xl font-extrabold text-foreground">{product.price.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</strong>
-      </div>
-      <span className="mt-3 flex items-center gap-2 text-xs text-muted-foreground"><ShieldCheck size={16}/>Pagamento seguro · Sem cadastro obrigatório</span>
-    </section>
     <section aria-label="Benefícios e segurança da compra" className="my-3 grid grid-cols-3 gap-2 rounded-xl border border-border bg-card p-3">
       <div className="flex flex-col items-center gap-1 text-center"><span className="flex size-9 items-center justify-center rounded-full bg-amber-100 text-amber-700"><span aria-hidden="true">⚡</span></span><strong className="text-[11px] leading-tight text-foreground sm:text-xs">Acesso imediato</strong><span className="text-[10px] leading-tight text-muted-foreground">Após aprovação</span></div>
       <div className="flex flex-col items-center gap-1 text-center"><span className="flex size-9 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"><ShieldCheck size={19}/></span><strong className="text-[11px] leading-tight text-foreground sm:text-xs">Garantia de 7 dias</strong><span className="text-[10px] leading-tight text-muted-foreground">Compra protegida</span></div>
