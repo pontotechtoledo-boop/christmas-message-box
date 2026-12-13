@@ -3,6 +3,7 @@ import { getRequestHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { createStripeClient, getStripeErrorMessage } from "./stripe.server";
 import { createPendingOrder } from "./checkout.server";
+import { getOrderDelivery } from "./order-delivery.server";
 import { checkoutInput } from "./checkout-input";
 import { checkoutPaymentOptions } from "./checkout-payment-options";
 
@@ -50,8 +51,4 @@ export const createCheckout = createServerFn({ method: "POST" })
 
 export const getOrderStatus = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ sessionId: z.string().regex(/^cs_[A-Za-z0-9_]+$/) }).parse(d))
-  .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: o } = await supabaseAdmin.from("orders").select("status,total,email").eq("stripe_session_id", data.sessionId).maybeSingle();
-    return o ? { status: o.status, total: Number(o.total), email: o.email } : null;
-  });
+  .handler(async ({ data }) => getOrderDelivery(data.sessionId));

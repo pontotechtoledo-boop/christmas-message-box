@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Download liberado direto na tela após o pagamento (produto, extras e brindes), sem conta — conferido no celular com pedido pago
 - [x] Kit Maternal Completo cadastrado (R$ 27,00 por R$ 8,90), com capa, vídeo e ZIP de 7 PDFs; conferido no celular e publicado
 - [ ] Carrossel dos 5 kits criado em duas versões (Site e WhatsApp), pausadas — aguardando o dono ligar
 - [x] Instruções claras de Pix acima do pagamento na compra direta e no carrinho; conferidas no celular e computador
