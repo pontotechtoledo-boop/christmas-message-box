@@ -1,11 +1,6 @@
 export function PixPaymentInstructions() {
-  return <section aria-label="Como pagar com Pix" className="mb-4 rounded-xl border border-primary/20 bg-primary/5 p-4 text-sm text-foreground">
-    <h2 className="font-bold">Como pagar com Pix</h2>
-    <ol className="mt-2 list-decimal space-y-1 pl-5 leading-6">
-      <li>Informe seu e-mail e avance até o botão <strong>Continuar</strong> para gerar seu Pix.</li>
-      <li>No celular, copie o código Pix e cole na opção <strong>Pix Copia e Cola</strong> do aplicativo do seu banco. Você também pode escanear o QR Code com outro aparelho.</li>
-      <li>Confira o valor e confirme o pagamento no seu banco. Depois, volte para esta página.</li>
-    </ol>
-    <p className="mt-2 text-xs leading-5 text-muted-foreground">Após a confirmação do pagamento, seu download será liberado aqui no site e o link também será enviado ao seu e-mail.</p>
+  return <section aria-label="Como pagar com Pix" className="mb-3 rounded-lg border border-primary/20 bg-primary/5 px-3 py-2 text-xs leading-5 text-foreground">
+    <p><strong>Como pagar com Pix:</strong> 1. Digite seu e-mail e toque em <strong>Continuar</strong>. 2. Copie o código Pix (ou escaneie o QR Code) e pague no app do seu banco.</p>
+    <p className="text-muted-foreground">Download liberado na hora, aqui e no seu e-mail.</p>
   </section>;
 }
