@@ -23,6 +23,7 @@ import { Route as CategoriaSlugRouteImport } from './routes/categoria/$slug'
 import { Route as CheckoutSlugRouteImport } from './routes/checkout/$slug'
 import { Route as CheckoutRetornoRouteImport } from './routes/checkout/retorno'
 import { Route as ProdutoSlugRouteImport } from './routes/produto/$slug'
+import { Route as ApiPublicJobsPixRemindersRouteImport } from './routes/api/public/jobs/pix-reminders'
 import { Route as ApiPublicMediaSplatRouteImport } from './routes/api/public/media/$'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -96,6 +97,12 @@ const ProdutoSlugRoute = ProdutoSlugRouteImport.update({
   path: '/produto/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicJobsPixRemindersRoute =
+  ApiPublicJobsPixRemindersRouteImport.update({
+    id: '/api/public/jobs/pix-reminders',
+    path: '/api/public/jobs/pix-reminders',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicMediaSplatRoute = ApiPublicMediaSplatRouteImport.update({
   id: '/api/public/media/$',
   path: '/api/public/media/$',
@@ -128,6 +135,7 @@ export interface FileRoutesByFullPath {
   '/checkout/$slug': typeof CheckoutSlugRoute
   '/checkout/retorno': typeof CheckoutRetornoRoute
   '/produto/$slug': typeof ProdutoSlugRoute
+  '/api/public/jobs/pix-reminders': typeof ApiPublicJobsPixRemindersRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -146,6 +154,7 @@ export interface FileRoutesByTo {
   '/checkout/$slug': typeof CheckoutSlugRoute
   '/checkout/retorno': typeof CheckoutRetornoRoute
   '/produto/$slug': typeof ProdutoSlugRoute
+  '/api/public/jobs/pix-reminders': typeof ApiPublicJobsPixRemindersRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -166,6 +175,7 @@ export interface FileRoutesById {
   '/checkout/$slug': typeof CheckoutSlugRoute
   '/checkout/retorno': typeof CheckoutRetornoRoute
   '/produto/$slug': typeof ProdutoSlugRoute
+  '/api/public/jobs/pix-reminders': typeof ApiPublicJobsPixRemindersRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -186,6 +196,7 @@ export interface FileRouteTypes {
     | '/checkout/$slug'
     | '/checkout/retorno'
     | '/produto/$slug'
+    | '/api/public/jobs/pix-reminders'
     | '/api/public/media/$'
     | '/api/public/payments/webhook'
     | '/lovable/email/transactional/preview'
@@ -204,6 +215,7 @@ export interface FileRouteTypes {
     | '/checkout/$slug'
     | '/checkout/retorno'
     | '/produto/$slug'
+    | '/api/public/jobs/pix-reminders'
     | '/api/public/media/$'
     | '/api/public/payments/webhook'
     | '/lovable/email/transactional/preview'
@@ -223,6 +235,7 @@ export interface FileRouteTypes {
     | '/checkout/$slug'
     | '/checkout/retorno'
     | '/produto/$slug'
+    | '/api/public/jobs/pix-reminders'
     | '/api/public/media/$'
     | '/api/public/payments/webhook'
     | '/lovable/email/transactional/preview'
@@ -242,6 +255,7 @@ export interface RootRouteChildren {
   CheckoutSlugRoute: typeof CheckoutSlugRoute
   CheckoutRetornoRoute: typeof CheckoutRetornoRoute
   ProdutoSlugRoute: typeof ProdutoSlugRoute
+  ApiPublicJobsPixRemindersRoute: typeof ApiPublicJobsPixRemindersRoute
   ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -347,6 +361,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProdutoSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/jobs/pix-reminders': {
+      id: '/api/public/jobs/pix-reminders'
+      path: '/api/public/jobs/pix-reminders'
+      fullPath: '/api/public/jobs/pix-reminders'
+      preLoaderRoute: typeof ApiPublicJobsPixRemindersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/media/$': {
       id: '/api/public/media/$'
       path: '/api/public/media/$'
@@ -396,6 +417,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutSlugRoute: CheckoutSlugRoute,
   CheckoutRetornoRoute: CheckoutRetornoRoute,
   ProdutoSlugRoute: ProdutoSlugRoute,
+  ApiPublicJobsPixRemindersRoute: ApiPublicJobsPixRemindersRoute,
   ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,

@@ -24,6 +24,7 @@ export type Database = {
           id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -59,6 +60,7 @@ export type Database = {
           starts_at: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           button_label?: string | null
           created_at?: string
@@ -101,6 +103,7 @@ export type Database = {
           name: string
           starts_at: string | null
         }
+        ComputedFields: never
         Insert: {
           coupon_id?: string | null
           created_at?: string
@@ -148,6 +151,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -191,6 +195,7 @@ export type Database = {
           redemption_count: number
           starts_at: string | null
         }
+        ComputedFields: never
         Insert: {
           combo_price: number
           created_at?: string
@@ -225,6 +230,7 @@ export type Database = {
           id: string
           order_id: string
         }
+        ComputedFields: never
         Insert: {
           coupon_id: string
           created_at?: string
@@ -273,6 +279,7 @@ export type Database = {
           redemption_count: number
           starts_at: string | null
         }
+        ComputedFields: never
         Insert: {
           category_ids?: string[]
           code: string
@@ -319,6 +326,7 @@ export type Database = {
           min_subtotal: number
           starts_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           discount_type: Database["public"]["Enums"]["discount_type"]
@@ -352,6 +360,7 @@ export type Database = {
           product_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -395,6 +404,7 @@ export type Database = {
           quantity: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           combo_id?: string | null
           id?: string
@@ -443,12 +453,13 @@ export type Database = {
           coupon_id: string | null
           created_at: string
           customer_name: string | null
-          discount_breakdown: Json
+          discount_breakdown: NonNullable<Json>
           discount_total: number
           email: string
           environment: string
           id: string
           paid_at: string | null
+          reminder_sent_at: string | null
           status: Database["public"]["Enums"]["order_status"]
           stripe_payment_intent: string | null
           stripe_session_id: string | null
@@ -457,17 +468,19 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           campaign_id?: string | null
           coupon_id?: string | null
           created_at?: string
           customer_name?: string | null
-          discount_breakdown?: Json
+          discount_breakdown?: NonNullable<Json>
           discount_total?: number
           email: string
           environment?: string
           id?: string
           paid_at?: string | null
+          reminder_sent_at?: string | null
           status?: Database["public"]["Enums"]["order_status"]
           stripe_payment_intent?: string | null
           stripe_session_id?: string | null
@@ -481,12 +494,13 @@ export type Database = {
           coupon_id?: string | null
           created_at?: string
           customer_name?: string | null
-          discount_breakdown?: Json
+          discount_breakdown?: NonNullable<Json>
           discount_total?: number
           email?: string
           environment?: string
           id?: string
           paid_at?: string | null
+          reminder_sent_at?: string | null
           status?: Database["public"]["Enums"]["order_status"]
           stripe_payment_intent?: string | null
           stripe_session_id?: string | null
@@ -523,6 +537,7 @@ export type Database = {
           raw: Json | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -562,6 +577,7 @@ export type Database = {
           product_id: string
           recommended_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           is_active?: boolean
@@ -623,6 +639,7 @@ export type Database = {
           usage_instructions: string | null
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           category_id?: string | null
           created_at?: string
@@ -696,6 +713,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -719,19 +737,20 @@ export type Database = {
           is_public: boolean
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           is_public?: boolean
           key: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Update: {
           is_public?: boolean
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -741,6 +760,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -759,6 +779,7 @@ export type Database = {
           processed_at: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           id: string
           processed_at?: string
@@ -777,7 +798,7 @@ export type Database = {
     }
     Functions: {
       get_active_campaign: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           code: string
           discount_type: Database["public"]["Enums"]["discount_type"]

@@ -12,7 +12,7 @@ import { PixPaymentInstructions } from "@/components/pix-payment-instructions";
 export type CheckoutOffer = { id: string; name: string; price: number; image?: string | undefined };
 const brl = (value: number) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
-export function DirectCheckout({ productId, price, mathGift, offers = [] }: { productId: string; price: number; mathGift?: { id: string; name: string } | undefined; offers?: CheckoutOffer[] }) {
+export function DirectCheckout({ productId, productName, price, mathGift, offers = [] }: { productId: string; productName?: string | undefined; price: number; mathGift?: { id: string; name: string } | undefined; offers?: CheckoutOffer[] }) {
   const start = useServerFn(createCheckout);
   const [secret, setSecret] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -61,7 +61,7 @@ export function DirectCheckout({ productId, price, mathGift, offers = [] }: { pr
       </label>
     </section>}
     {paymentsTestMode && <p className="mb-4 rounded-lg bg-secondary p-3 text-sm text-secondary-foreground">Modo de teste: nenhum valor real é cobrado.</p>}
-    <PixPaymentInstructions/>
+    <PixPaymentInstructions productName={productName}/>
     {error ? <div role="alert" className="py-8 text-center"><p className="text-destructive">{error}</p><Button variant="outline" className="mt-4" onClick={() => setAttempt((value) => value + 1)}><RotateCcw/>Tentar novamente</Button></div>
       : secret ? <EmbeddedCheckoutProvider key={secret} stripe={getStripe()} options={{ clientSecret: secret }}><EmbeddedCheckout/></EmbeddedCheckoutProvider>
       : <div role="status" aria-label="Preparando pagamento seguro" className="min-h-[300px] animate-pulse rounded-xl border border-border bg-card p-4 sm:min-h-[340px]">
