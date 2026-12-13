@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Mega Combo Pedagógico Completo cadastrado com os 4 kits educativos em um único ZIP privado (28 PDFs, 1.082 páginas), arte enviada e preço R$ 102,70 por R$ 27,90; página, catálogo e capa conferidos, sem anúncio
 - [x] Lembrete por e-mail para Pix não pago (conferência a cada 15 min, 1 por pessoa) + compra pelo WhatsApp na tela de pagamento — primeiro lembrete enviado
 - [x] Download liberado direto na tela após o pagamento (produto, extras e brindes), sem conta — conferido no celular com pedido pago
 - [x] Kit Maternal Completo cadastrado (R$ 27,00 por R$ 8,90), com capa, vídeo e ZIP de 7 PDFs; conferido no celular e publicado
