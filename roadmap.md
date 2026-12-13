@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Instruções claras de Pix acima do pagamento na compra direta e no carrinho; conferidas no celular e computador
 - [x] Pagamento somente com PIX na compra direta e no carrinho; formulário Stripe conferido sem cartão ou boleto
 - [x] Entregar cópias conferidas dos quatro ZIPs da loja
 - [ ] Nome do Pacotão em maiúsculas; aviso imediato ao entrar e repetição a cada 25 segundos
