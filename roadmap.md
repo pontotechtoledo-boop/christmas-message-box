@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Publicar A Grande Aventura da Borboletinha — rascunho cadastrado em Jogos e desafios, R$ 27,90 por R$ 12,90, ZIP privado conferido (8 PDFs, 29 páginas); aguarda capa e vídeo do dono. Não criar anúncio agora.
+- [x] Galeria da Borboletinha conferida no celular e computador: vídeo primeiro, tabuleiro e imagem do kit; preço e ZIP privado preservados. Nenhum anúncio criado.
 - [x] Mega Combo Pedagógico Completo cadastrado com os 4 kits educativos em um único ZIP privado (28 PDFs, 1.082 páginas), arte enviada e preço R$ 102,70 por R$ 27,90; página, catálogo e capa conferidos, sem anúncio
 - [x] Lembrete por e-mail para Pix não pago (conferência a cada 15 min, 1 por pessoa) + compra pelo WhatsApp na tela de pagamento — primeiro lembrete enviado
 - [x] Download liberado direto na tela após o pagamento (produto, extras e brindes), sem conta — conferido no celular com pedido pago

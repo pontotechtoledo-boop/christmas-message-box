@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture
+- ProductGallery displays catalog video first, then ordered gallery images, with touch navigation and pauses the video when leaving it. Why: demonstrate games without changing single-media product pages.
 - Direct and cart checkout share `PixPaymentInstructions` above their payment forms. Why: keep Pix Copia e Cola and download instructions consistent without modifying Stripe's embedded text.
 - Product pages render the catalog's persisted video_url with native, inline video controls; demonstration videos use CDN asset pointers while paid ZIPs remain private. Why: customers can inspect materials without exposing paid downloads or duplicating products.
 - Public catalog reads go through `getCatalog` (src/lib/catalog.functions.ts) with a publishable-key client; pages never use static product lists. Why: admin edits must show up in the store.
