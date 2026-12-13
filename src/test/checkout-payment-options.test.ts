@@ -8,7 +8,8 @@ describe("Pagamento direto sem Link", () => {
   it("não exige coleta de telefone no pagamento", () => {
     expect(checkoutPaymentOptions.phone_number_collection.enabled).toBe(false);
   });
-  it("preserva cartão, Pix e boleto", () => {
-    expect(checkoutPaymentOptions.payment_method_types).toEqual(["card", "pix", "boleto"]);
+  it("oferece somente Pix na compra direta e no carrinho", () => {
+    expect(checkoutPaymentOptions.payment_method_types).toEqual(["pix"]);
+    expect(checkoutPaymentOptions.payment_method_options).toEqual({ pix: { expires_after_seconds: 3600 } });
   });
 });

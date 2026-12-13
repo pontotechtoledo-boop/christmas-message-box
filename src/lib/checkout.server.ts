@@ -11,7 +11,7 @@ export async function createPendingOrder(args: { lines: CheckoutLine[]; bumpProd
   const products: PricedProduct[] = (rows ?? []).map((p) => ({ id: p.id, name: p.name, price: Number(p.price), promoPrice: p.promo_price == null ? null : Number(p.promo_price), categoryId: p.category_id, isAdult: p.is_adult }));
   let totals = calculateTotals({ lines: args.lines, products });
   let mathGift: { id: string; name: string } | null = null;
-  if (args.includeMathGift && rows?.length === 1 && !String(rows[0].slug ?? "").toLowerCase().includes("matematica")) {
+  if (args.includeMathGift && rows?.length === 1 && !String(rows[0]?.slug ?? "").toLowerCase().includes("matematica")) {
     const { data: gifts, error: giftError } = await supabaseAdmin.from("products")
       .select("id,name,slug,file_path,is_adult").eq("status", "published").not("file_path", "is", null)
       .ilike("slug", "%matematica%").limit(2);

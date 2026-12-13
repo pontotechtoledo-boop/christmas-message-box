@@ -32,7 +32,7 @@ export const Route = createFileRoute("/checkout/$slug")({
   },
   head: ({ loaderData }) => ({ meta: [
     { title: `Comprar ${loaderData?.product.name ?? "material digital"} | ${storeName}` },
-    { name: "description", content: "Finalize sua compra com Pix, cartão ou boleto, sem cadastro obrigatório." },
+    { name: "description", content: "Finalize sua compra com Pix, sem cadastro obrigatório." },
     { property: "og:title", content: `Pagamento seguro | ${storeName}` },
     { property: "og:description", content: "Compre seu material digital e receba o acesso por e-mail após a confirmação." },
     { property: "og:type", content: "website" },

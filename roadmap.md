@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Pagamento somente com PIX na compra direta e no carrinho; formulário Stripe conferido sem cartão ou boleto
+- [x] Entregar cópias conferidas dos quatro ZIPs da loja
 - [ ] Nome do Pacotão em maiúsculas; aviso imediato ao entrar e repetição a cada 25 segundos
 - [x] Pacotão: vídeo reproduzido no celular e computador, ZIP privado conferido com 7 PDFs e compra direta aberta (sem nova cobrança)
 - [x] Pacotão Educativo: ZIP de entrega conferido com apenas 7 PDFs, sem imagens de anúncio; preço normal R$ 39,90 e promocional R$ 8,90 corrigidos
