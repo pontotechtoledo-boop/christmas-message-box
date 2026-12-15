@@ -5,8 +5,10 @@ import { storeName } from "@/data/products";
 import { StoreFooter, StoreHeader } from "@/components/store-layout";
 
 export const Route = createFileRoute("/auth")({
+  staticData: { sitemap: false },
   validateSearch: (s: Record<string, unknown>) => ({ redirect: typeof s["redirect"] === "string" && s["redirect"].startsWith("/") ? s["redirect"] : undefined }),
   head: () => ({ meta: [
+    { name: "robots", content: "noindex" },
     { title: `Entrar | ${storeName}` },
     { name: "description", content: "Entre ou crie sua conta para acessar pedidos e downloads." },
     { property: "og:title", content: `Entrar | ${storeName}` },

@@ -5,7 +5,9 @@ import { AccountPanel } from "@/components/account-panel";
 import { StoreFooter, StoreHeader } from "@/components/store-layout";
 
 export const Route = createFileRoute("/minha-conta")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [
+    { name: "robots", content: "noindex" },
     { title: "Minha conta | " + storeName },
     { name: "description", content: "Acesse seus pedidos e downloads digitais." },
     { property: "og:title", content: "Minha conta | " + storeName },

@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Busca orgânica preparada: sitemap com catálogo público paginado, títulos de busca, canonical e dados de produtos; testes e navegação conferidos. Aguarda publicação para chegar ao site público.
+- [ ] Google Search Console: conectar e verificar propriedade para enviar sitemap — aguarda autorização da conta Google
 - [x] Galeria da Borboletinha conferida no celular e computador: vídeo primeiro, tabuleiro e imagem do kit; preço e ZIP privado preservados. Nenhum anúncio criado.
 - [x] Mega Combo Pedagógico Completo cadastrado com os 4 kits educativos em um único ZIP privado (28 PDFs, 1.082 páginas), arte enviada e preço R$ 102,70 por R$ 27,90; página, catálogo e capa conferidos, sem anúncio
 - [x] Lembrete por e-mail para Pix não pago (conferência a cada 15 min, 1 por pessoa) + compra pelo WhatsApp na tela de pagamento — primeiro lembrete enviado

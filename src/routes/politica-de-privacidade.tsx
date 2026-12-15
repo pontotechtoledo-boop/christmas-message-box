@@ -4,6 +4,7 @@ import { storeName } from "@/data/products";
 import { StoreFooter, StoreHeader } from "@/components/store-layout";
 
 export const Route = createFileRoute("/politica-de-privacidade")({
+  staticData: { sitemap: true },
   head: () => ({ meta: [
     { title: "Política de privacidade | " + storeName },
     { name: "description", content: "Saiba como os dados pessoais são tratados nesta loja." },

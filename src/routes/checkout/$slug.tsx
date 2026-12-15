@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { StoreHeader, StoreFooter } from "@/components/store-layout";
 
 export const Route = createFileRoute("/checkout/$slug")({
+  staticData: { sitemap: false },
   loader: async ({ params }) => {
     const { products } = await getCatalog();
     const product = products.find((item) => item.slug === params.slug);
@@ -31,6 +32,7 @@ export const Route = createFileRoute("/checkout/$slug")({
     return { product, offers, mathGift };
   },
   head: ({ loaderData }) => ({ meta: [
+    { name: "robots", content: "noindex" },
     { title: `Comprar ${loaderData?.product.name ?? "material digital"} | ${storeName}` },
     { name: "description", content: "Finalize sua compra com Pix, sem cadastro obrigatório." },
     { property: "og:title", content: `Pagamento seguro | ${storeName}` },

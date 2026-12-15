@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 // Serves product covers from the product-media bucket (public buckets are blocked on this backend).
 // Only that bucket is reachable, and its SELECT policy already allows anyone to read it.
 export const Route = createFileRoute("/api/public/media/$")({
+  staticData: { sitemap: false },
   server: { handlers: { GET: async ({ params }) => {
     const path = params._splat ?? "";
     if (!path || path.includes("..") || !/^[\w\-./]+$/.test(path)) return new Response("Not found", { status: 404 });

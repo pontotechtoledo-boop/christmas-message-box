@@ -9,7 +9,9 @@ import produtoImage from "@/assets/produto.jpg";
 import { getRelatedProducts, storeName } from "@/data/products";
 
 export const Route = createFileRoute("/carrinho")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [
+    { name: "robots", content: "noindex" },
     { title: "Meu carrinho | " + storeName },
     { name: "description", content: "Revise seus produtos digitais antes de pagar com segurança." },
     { property: "og:title", content: "Meu carrinho | " + storeName },

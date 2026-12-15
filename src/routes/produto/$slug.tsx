@@ -10,9 +10,11 @@ import { StoreFooter, StoreHeader } from "@/components/store-layout";
 import { Button } from "@/components/ui/button";
 import { TrustBadges, RatingLine, ReviewsSection, MobileBuyBar } from "@/components/product-trust";
 import { productReviews, storeReviews } from "@/data/reviews";
+import { seoURL, seoJSON, productSchema } from "@/lib/seo";
 import { ProductGallery } from "@/components/product-gallery";
 
 export const Route = createFileRoute("/produto/$slug")({
+  staticData: { sitemap: true },
   loader: async ({ params }) => {
     const { products } = await getCatalog();
     const product = products.find((p) => p.slug === params.slug);
@@ -21,7 +23,12 @@ export const Route = createFileRoute("/produto/$slug")({
   },
   errorComponent: ({ error }) => <div role="alert" className="p-10 text-center">Não foi possível carregar: {error instanceof Error ? error.message : String(error)}</div>,
   notFoundComponent: () => <div className="p-16 text-center"><h1 className="text-2xl font-bold">Produto não encontrado</h1><a href="/produtos" className="mt-4 inline-block underline">Ver produtos</a></div>,
-  head: ({ loaderData }) => ({ meta: [
+  head: ({ loaderData, params }) => ({
+    links: [{ rel: "canonical", href: seoURL(`/produto/${encodeURIComponent(params.slug)}`) }],
+    scripts: loaderData ? [{ type: "application/ld+json", children: seoJSON(productSchema(loaderData.product)) }] : [],
+    meta: [
+    ...(!loaderData ? [{ name: "robots", content: "noindex" }] : []),
+    { property: "og:url", content: seoURL(`/produto/${encodeURIComponent(params.slug)}`) },
     { title: loaderData ? `${loaderData.product.name} | ${storeName}` : storeName },
     { name: "description", content: loaderData?.product.shortDescription || "Conheça nosso material digital." },
     { property: "og:type", content: "product" },

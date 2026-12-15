@@ -10,6 +10,7 @@ import { trackMeta } from "@/lib/meta-pixel";
 import { storeName } from "@/data/products";
 
 export const Route = createFileRoute("/checkout/retorno")({
+  staticData: { sitemap: false },
   validateSearch: (s: Record<string, unknown>): { session_id?: string | undefined } => ({ session_id: typeof s["session_id"] === "string" ? s["session_id"] : undefined }),
   head: () => ({ meta: [
     { title: `Pedido recebido | ${storeName}` }, { name: "robots", content: "noindex" },

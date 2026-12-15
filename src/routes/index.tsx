@@ -1,17 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Gift, Heart, Lightbulb, Sparkles, Star, WandSparkles } from "lucide-react";
 import { slugify, storeName } from "@/data/products";
+import { SITE_URL } from "@/lib/seo";
 import { getCatalog } from "@/lib/catalog.functions";
 import produtoImage from "@/assets/produto.jpg";
 import { StoreFooter, StoreHeader } from "@/components/store-layout";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [
-    { title: `${storeName} | Ideias que surpreendem` },
-    { name: "description", content: "Produtos digitais, presentes criativos e experiências para diferentes momentos." },
-    { property: "og:title", content: `${storeName} | Ideias que surpreendem` },
-    { property: "og:description", content: "Descubra produtos digitais para criar, presentear e surpreender." },
+  staticData: { sitemap: true },
+  head: () => ({ links: [{ rel: "canonical", href: SITE_URL + "/" }], meta: [
+    { title: `Atividades de Educação Infantil para Imprimir | ${storeName}` },
+    { name: "description", content: "Kits de atividades de educação infantil, alfabetização, matemática e jogos pedagógicos em PDF para imprimir. Conheça a Lírio Doce." },
+    { property: "og:title", content: `Atividades de Educação Infantil para Imprimir | ${storeName}` },
+    { property: "og:description", content: "Conheça kits de atividades infantis, matemática e jogos pedagógicos para imprimir." },
     { property: "og:type", content: "website" },
+    { property: "og:url", content: SITE_URL + "/" },
     { name: "twitter:card", content: "summary" },
   ]}),
   loader: () => getCatalog(),

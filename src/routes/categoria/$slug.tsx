@@ -1,20 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ChevronRight, PackageOpen } from "lucide-react";
 import { storeName } from "@/data/products";
+import { seoURL } from "@/lib/seo";
 import { getCatalog } from "@/lib/catalog.functions";
 import produtoImage from "@/assets/produto.jpg";
 import { StoreFooter, StoreHeader } from "@/components/store-layout";
 
 export const Route = createFileRoute("/categoria/$slug")({
+  staticData: { sitemap: true },
   loader: async ({ params }) => {
     const { categories, products } = await getCatalog();
     const category = categories.find((item) => item.slug === params.slug)?.name ?? null;
     return { category, products: category ? products.filter((p) => p.category === category) : [] };
   },
   errorComponent: ({ error }) => <div role="alert" className="p-10 text-center">Não foi possível carregar: {error instanceof Error ? error.message : String(error)}</div>,
-  head: ({ loaderData }) => ({ meta: [
+  head: ({ loaderData, params }) => ({
+    links: [{ rel: "canonical", href: seoURL(`/categoria/${encodeURIComponent(params.slug)}`) }],
+    meta: [
+    ...(!loaderData?.category ? [{ name: "robots", content: "noindex" }] : []),
+    { property: "og:url", content: seoURL(`/categoria/${encodeURIComponent(params.slug)}`) },
     { title: `${loaderData?.category || "Categoria"} | ${storeName}` },
-    { name: "description", content: "Explore os materiais digitais desta categoria." },
+    { name: "description", content: `Conheça os produtos digitais de ${loaderData?.category || "nossa loja"} da Lírio Doce. Veja conteúdo, preços e formatos para imprimir.` },
     { property: "og:title", content: `${loaderData?.category || "Categoria"} | ${storeName}` },
     { property: "og:description", content: `Materiais digitais de ${loaderData?.category || "nossa loja"}.` },
     { property: "og:type", content: "website" },

@@ -28,3 +28,6 @@
 - Product reviews and guarantee live in `src/data/reviews.ts` and render only when filled with owner-supplied real data. Why: never show invented testimonials or policies.
 - Order bump: `/checkout/$slug` offers one other deliverable product (related first) as an opt-in checkbox; `createPendingOrder` validates `bumpProductId` and prices it with `applyOrderBump` in `pricing.ts`, adding a second order item. Why: server-side price, and one order delivers both files by the existing email/download paths.
 - Unpaid-Pix reminders run from the managed schedule hitting `/api/public/jobs/pix-reminders`; `selectReminders` (src/lib/pix-reminder.ts) holds the rules, guest e-mails come from the Stripe session list, and `orders.reminder_sent_at` is claimed before sending. Why: one factual reminder per person, never to payers, without email queue tables.
+
+- Sitemap uses router staticData decisions and paginated, session-free public catalog queries; never include checkout, accounts, drafts or private file paths. Why: keep search discovery current without exposing customer data.
+- Product JSON-LD uses the displayed catalog price and real product fields, with no invented reviews or ratings. Why: search metadata must match the storefront.

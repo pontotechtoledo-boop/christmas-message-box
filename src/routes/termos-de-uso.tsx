@@ -4,6 +4,7 @@ import { storeName } from "@/data/products";
 import { StoreFooter, StoreHeader } from "@/components/store-layout";
 
 export const Route = createFileRoute("/termos-de-uso")({
+  staticData: { sitemap: true },
   head: () => ({ meta: [
     { title: "Termos de uso | " + storeName },
     { name: "description", content: "Consulte as condições de uso e compra de produtos digitais." },

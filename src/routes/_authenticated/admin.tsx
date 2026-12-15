@@ -12,6 +12,7 @@ type Order = Database["public"]["Tables"]["orders"]["Row"];
 type Coupon = Database["public"]["Tables"]["coupons"]["Row"];
 
 export const Route = createFileRoute("/_authenticated/admin")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [
     { title: `Painel | ${storeName}` },
     { name: "description", content: "Painel administrativo da loja." },

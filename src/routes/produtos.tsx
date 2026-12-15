@@ -2,17 +2,20 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { Search, SlidersHorizontal, ChevronRight, ArrowUpDown, PackageOpen } from "lucide-react";
 import { storeName } from "@/data/products";
+import { SITE_URL } from "@/lib/seo";
 import { getCatalog } from "@/lib/catalog.functions";
 import produtoImage from "@/assets/produto.jpg";
 import { StoreFooter, StoreHeader } from "@/components/store-layout";
 
 export const Route = createFileRoute("/produtos")({
-  head: () => ({ meta: [
+  staticData: { sitemap: true },
+  head: () => ({ links: [{ rel: "canonical", href: SITE_URL + "/produtos" }], meta: [
     { title: "Todos os produtos | " + storeName },
-    { name: "description", content: "Explore os materiais digitais disponíveis na loja." },
+    { name: "description", content: "Atividades infantis em PDF, kits educativos e jogos para imprimir. Explore os produtos digitais da Lírio Doce." },
     { property: "og:title", content: "Todos os produtos | " + storeName },
-    { property: "og:description", content: "Explore os materiais digitais disponíveis na loja." },
+    { property: "og:description", content: "Atividades infantis em PDF, kits educativos e jogos para imprimir. Explore os produtos digitais da Lírio Doce." },
     { property: "og:type", content: "website" },
+    { property: "og:url", content: SITE_URL + "/produtos" },
     { name: "twitter:card", content: "summary" },
   ]}),
   loader: () => getCatalog(),
