@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyOrderBump, applyOrderBumps, calculateTotals, filterSafeRecommendations, type Coupon } from "@/lib/pricing";
+import { allowsOrderBump, applyOrderBump, applyOrderBumps, calculateTotals, filterSafeRecommendations, type Coupon } from "@/lib/pricing";
 
 const A = { id: "a", name: "A", price: 10, promoPrice: null, categoryId: "c1" };
 const B = { id: "b", name: "B", price: 15, promoPrice: null, categoryId: "c2" };
@@ -69,5 +69,12 @@ describe("oferta extra no pagamento (order bump)", () => {
     expect(r.lines).toHaveLength(4);
     expect(r.total).toBe(30);
     expect(r.lines.map((line) => line.unitPrice)).toEqual([10, 10, 4, 6]);
+  });
+});
+
+describe("produtos sem oferta extra", () => {
+  it("Mega Combo não oferece order bump; os demais oferecem", () => {
+    expect(allowsOrderBump("mega-combo-pedagogico-completo")).toBe(false);
+    expect(allowsOrderBump("kit-maternal-completo")).toBe(true);
   });
 });

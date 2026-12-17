@@ -105,6 +105,12 @@ export function applyOrderBump(totals: Totals, bump: PricedProduct): Totals {
   };
 }
 
+// Products the owner sells without any extra offer at payment (they already bundle the other kits).
+const NO_ORDER_BUMP_SLUGS = new Set(["mega-combo-pedagogico-completo"]);
+export function allowsOrderBump(slug: string) {
+  return !NO_ORDER_BUMP_SLUGS.has(slug.toLowerCase());
+}
+
 // Adds up to three optional products at 50% off each. Server validation decides eligibility.
 export function applyOrderBumps(totals: Totals, bumps: PricedProduct[]): Totals {
   return bumps.slice(0, 3).reduce((current, bump) => applyOrderBump(current, bump), totals);

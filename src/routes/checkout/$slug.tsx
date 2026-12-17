@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { getCatalog } from "@/lib/catalog.functions";
 import { storeName } from "@/data/products";
+import { allowsOrderBump } from "@/lib/pricing";
 import { DirectCheckout } from "@/components/direct-checkout";
 import { Button } from "@/components/ui/button";
 import { StoreHeader, StoreFooter } from "@/components/store-layout";
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/checkout/$slug")({
 
     // Checkout offers are restricted to deliverable products in the exact same category.
     // Adult products are never suggested alongside non-adult products.
-    const offers = products
+    const offers = !allowsOrderBump(product.slug) ? [] : products
       .filter((item) =>
         item.id !== product.id &&
         !(item.slug.toLowerCase().includes("matematica") && item.name.toLowerCase().includes("kit")) &&

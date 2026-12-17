@@ -1,4 +1,4 @@
-import { applyOrderBumps, calculateTotals, type PricedProduct } from "./pricing";
+import { allowsOrderBump, applyOrderBumps, calculateTotals, type PricedProduct } from "./pricing";
 
 export type CheckoutLine = { productId: string; quantity: number };
 
@@ -26,6 +26,8 @@ export async function createPendingOrder(args: { lines: CheckoutLine[]; bumpProd
   const requestedBumpIds = [...new Set([...(args.bumpProductIds ?? []), ...(args.bumpProductId ? [args.bumpProductId] : [])])].slice(0, 3);
   if (requestedBumpIds.length && totals.lines.length > 0) {
     const primaryProduct = products.find((p) => p.id === totals.lines[0]?.productId);
+    const primarySlug = String(rows?.find((r) => r.id === primaryProduct?.id)?.slug ?? "");
+    if (!allowsOrderBump(primarySlug)) throw new Error("Este produto não tem ofertas adicionais. Atualize a página e tente novamente.");
     if (!primaryProduct?.categoryId) throw new Error("Não há ofertas relacionadas disponíveis para este produto.");
     const { data: bumps, error: bumpError } = await supabaseAdmin
       .from("products")
