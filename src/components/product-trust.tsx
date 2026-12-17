@@ -6,7 +6,7 @@ import { guaranteeDays, type Review } from "@/data/reviews";
 export function TrustBadges() {
   const items = [
     { icon: Zap, title: "Entrega imediata", text: "Link de download no seu e-mail logo após o pagamento" },
-    { icon: Lock, title: "Pagamento seguro", text: "Pix, sem cadastro" },
+    { icon: Lock, title: "Pagamento seguro", text: "Pix, cartão ou boleto" },
     ...(guaranteeDays ? [{ icon: ShieldCheck, title: `Garantia de ${guaranteeDays} dias`, text: "" }] : []),
     { icon: MessageCircle, title: "Suporte no WhatsApp", text: "(45) 98801-8222" },
   ];
